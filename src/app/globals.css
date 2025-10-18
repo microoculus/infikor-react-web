@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+:root{
+    --bg-primary: #3F4083;
+    --hover-color:#313272;
+    --secondary-font:var(--font-dm-serif);
+}
+
+body{
+    font-family:var(--font-roboto), sans-serif !important;
+}
+
+.primary-bg-color{
+    background-color: var(--bg-primary);
+}
+
+.navbar ul li .active{
+    color: var(--bg-primary);
+}
