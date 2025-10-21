@@ -70,9 +70,9 @@ const Navbar = () => {
             </li>
             <li>
               <Link
-                href="/blog"
+                href="/blogs"
                 className={`hover:[color:var(--hover-color)] ${
-                  pathname == "/blog" ? "active" : ""
+                  pathname == "/blogs" ? "active" : ""
                 }`}
               >
                 Blog & News
@@ -192,8 +192,8 @@ const Navbar = () => {
               </li>
               <li className="hover:[color:var(--hover-color)] pl-4 max-lg:pl-5">
                 <Link
-                  href="/blog"
-                  className={`block ${pathname == "/blog" ? "active" : ""}`}
+                  href="/blogs"
+                  className={`block ${pathname == "/blogs" ? "active" : ""}`}
                 >
                   Blog & News
                 </Link>

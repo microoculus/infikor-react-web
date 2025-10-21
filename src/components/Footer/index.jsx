@@ -1,3 +1,4 @@
+
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -61,75 +62,63 @@ export const Footer = () => {
       {/* Main Content Area */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 max-sm:px-0">
         {/* row 1 */}
-      <div className="grid grid-cols-3 max-md:grid-cols-1 md:place-items-center pt-6">
-        <div className="p-8">
-          <Image
-            src={footerLogo}
-            alt="footerlogo"
-            className="max-md:mx-auto"
-          ></Image>
-          <p className="font-light text-white text-sm mt-5 max-md:pt-4 leading-6 tracking-wider max-md:text-center">
-            INFIKOR Holdings, headquartered in Dubai and established in 2022, is
-            a visionary investment and strategic management group focused on
-            advancing global healthcare.
-          </p>
-          {/* Social media Icons */}
-          <ul className="flex gap-3.5 mt-5 max-md:place-content-center">
-            {footerIcons?.map((data, index) => (
-              <li key={index}>
-                <Link href={data.link} target="_blank">
-                  <Image src={data.icon} alt={data.name}></Image>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-        {/* Menu List start */}
-        <div className="md:p-8 max-md:pl-8 max-md:pb-8">
-          <h5 className="text-white font-[--secondary-font] font-semibold text-[1.43rem] mb-1">
-            Menu
-          </h5>
-          <ul className="text-white text-sm">
-            {footerMenu?.map((data, index) => {
-              return (
-                <li key={index} className="py-2">
-                  <Link href={data.link}>{data.name}</Link>
+        <div className="grid grid-cols-3 max-md:grid-cols-1 gap-4 pt-6">
+          <div className="p-8 col-span-1 max-lg:col-span-2 max-md:col-span-1">
+            <Image
+              src={footerLogo}
+              alt="footerlogo"
+              className="max-md:mx-auto"
+            ></Image>
+            <p className="font-light text-white text-sm mt-5 max-md:pt-4 leading-6 tracking-wider max-md:text-center">
+              INFIKOR Holdings, headquartered in Dubai and established in 2022,
+              is a visionary investment and strategic management group focused
+              on advancing global healthcare.
+            </p>
+            {/* Social media Icons */}
+            <ul className="flex gap-3.5 mt-5 max-md:place-content-center">
+              {footerIcons?.map((data, index) => (
+                <li key={index}>
+                  <Link href={data.link} target="_blank">
+                    <Image src={data.icon} alt={data.name}></Image>
+                  </Link>
                 </li>
-              );
-            })}
-          </ul>
-        </div>
-        {/* Menu List Ends */}
-
-        {/* Support List Start*/}
-        <div className="pl-8">
-          <h5 className="text-white font-[--secondary-font] font-semibold text-[1.43rem] mb-3">
-            Support
-          </h5>
-          <ul className="flex flex-col gap-3.5 text-white max-sm:text-[0.92rem]">
-            <li className="flex gap-2.5">
-              <Image src={mailIcon} alt="mailIcon"></Image>
-              <Link href={"mailto:info@infikor.com"}>info@infikor.com</Link>
-            </li>
-            <li className="flex gap-2.5">
-              <Image src={phoneIcon} alt="phoneIcon"></Image>
-              <Link href={"+97148760540"}>+971 48760540</Link>
-            </li>
-          </ul>
-        </div>
-        {/* Support List End*/}
-      </div>
-      {/* row 1 Ends*/}
-      {/* row 2 starts*/}
-      <div className="grid place-items-center py-8">
-        <div>
-          <p className="text-white text-sm font-light">
-            © Copyright 2025 - Infikor. All Rights Reserved.
-          </p>
+              ))}
+            </ul>
+          </div>
+          {/* Menu List start */}
+          <div className="md:p-8 max-md:pl-8 max-md:pb-3 col-span-1 lg:place-items-center">
+            <h5 className="text-white font-[--secondary-font] font-semibold text-[1.43rem] mb-1 lg:-ml-5">
+              Menu
+            </h5>
+            <ul className="text-white text-sm">
+              {footerMenu?.map((data, index) => {
+                return (
+                  <li key={index} className="py-2">
+                    <Link href={data.link}>{data.name}</Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+          {/* Support List start */}
+          <div className="md:p-8 max-md:pl-8 max-md:pb-8 col-span-1 lg:place-items-center">
+            <h5 className="text-white font-[--secondary-font] font-semibold text-[1.43rem] mb-1 lg:-ml-14">
+              Support
+            </h5>
+            <ul className="text-white text-sm">
+              <li className="py-2 flex items-center">
+                <Image src={mailIcon} alt="email" className="mr-2" />
+                <Link href="mailto:info@infikor.com">info@infikor.com</Link>
+              </li>
+              <li className="py-2 flex items-center">
+                <Image src={phoneIcon} alt="phone" className="mr-2" />
+                <Link href="tel:+97148760540">+971 48760540</Link>
+              </li>
+            </ul>
+          </div>
         </div>
       </div>
       {/* row 2 Ends*/}
-      </div>
     </footer>
   );
 };

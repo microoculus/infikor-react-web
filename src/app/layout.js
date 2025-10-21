@@ -3,6 +3,9 @@ import "./globals.css";
 import Navbar from "@/components/Navbar/index";
 import { Footer } from "@/components/Footer";
 
+import "slick-carousel/slick/slick.css";
+import "slick-carousel/slick/slick-theme.css";
+
 // const geistSans = Geist({
 //   variable: "--font-geist-sans",
 //   subsets: ["latin"],
@@ -34,7 +37,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body className={`${roboto.variable} ${dm_serif.variable}`}>
+      <body className={`${roboto.variable} ${dm_serif.variable} antialiased`}>
         <Navbar/>
         {children}
         <Footer/>
