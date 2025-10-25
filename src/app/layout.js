@@ -1,10 +1,11 @@
-import { Geist, Geist_Mono,Roboto,DM_Serif_Display } from "next/font/google";
+import { Geist, Geist_Mono, Roboto, DM_Serif_Display } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar/index";
 import { Footer } from "@/components/Footer";
 
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
+import { LoaderProvider } from "@/components/context/LoaderContext";
 
 // const geistSans = Geist({
 //   variable: "--font-geist-sans",
@@ -18,14 +19,13 @@ import "slick-carousel/slick/slick-theme.css";
 
 const roboto = Roboto({
   variable: "--font-roboto",
-  weight:['100','200','300','400','500'],
+  weight: ["100", "200", "300", "400", "500"],
   subsets: ["latin"],
 });
 
-
 const dm_serif = DM_Serif_Display({
   variable: "--font-dm-serif",
-  weight:['400'],
+  weight: ["400"],
   subsets: ["latin"],
 });
 
@@ -38,9 +38,11 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body className={`${roboto.variable} ${dm_serif.variable} antialiased`}>
-        <Navbar/>
-        {children}
-        <Footer/>
+        <LoaderProvider>
+          <Navbar />
+          {children}
+          <Footer />
+        </LoaderProvider>
       </body>
     </html>
   );

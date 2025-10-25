@@ -11,6 +11,15 @@ body{
     font-family:var(--font-roboto), sans-serif !important;
 }
 
+.page-content {
+  opacity: 0;
+  transition: opacity 0.5s ease-in-out !important;
+}
+
+.page-content.show {
+  opacity: 1;
+}
+
 .secondary-font{
     font-family: var(--font-dm-serif);
 }
