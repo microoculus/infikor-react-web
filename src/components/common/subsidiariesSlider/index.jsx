@@ -45,9 +45,9 @@ const SubsidiariesSlider = ({page}) => {
     slidesToScroll: 1,
     nextArrow: sliderCount == subsidiariesData.length - 1 ? "" : <NextArrow />,
     prevArrow: sliderCount == 0 ? "" : <PrevArrow />,
-    // autoplay: true,
-    // speed: 1000,
-    // autoplaySpeed: 1500,
+    autoplay: true,
+    speed: 1000,
+    autoplaySpeed: 1500,
     initialSlide: 0,
     afterChange: (current) => setSliderCount(current), // Updating the slider Counter for accordingly showing the prev&next arrows
     responsive: [
