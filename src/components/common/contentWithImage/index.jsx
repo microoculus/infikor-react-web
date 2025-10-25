@@ -1,6 +1,10 @@
 import React from "react";
 import Image from "next/image";
+<<<<<<< Updated upstream
 import ReadMoreBtn from "@/components/home/Button/index";
+=======
+import ReadMoreBtn from "@/components/home/Button";
+>>>>>>> Stashed changes
 
 const ContentWithImageBlock = ({ data, page }) => {
   return (
