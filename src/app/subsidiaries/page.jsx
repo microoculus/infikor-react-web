@@ -1,11 +1,12 @@
-import React from 'react'
+import SubsidiariesPage from './index'
 
 const page = () => {
+
   return (
-    <div>
-        Subsidiaries
-    </div>
-  )
-}
+    <>
+      <SubsidiariesPage/>
+    </>
+  );
+};
 
 export default page;

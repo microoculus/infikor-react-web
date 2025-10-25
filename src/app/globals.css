@@ -3,11 +3,16 @@
 :root{
     --bg-primary: #3F4083;
     --hover-color:#313272;
-    --secondary-font:var(--font-dm-serif);
+    /* --secondary-font:var(--font-dm-serif); */
 }
 
 body{
+    overflow-x: hidden;
     font-family:var(--font-roboto), sans-serif !important;
+}
+
+.secondary-font{
+    font-family: var(--font-dm-serif);
 }
 
 .primary-bg-color{
@@ -23,7 +28,7 @@ body{
 }
 
 .headings-font-size{
-    font-size: 2.625rem ;
+    font-size: 2.625rem; /* 42px */
     line-height: 1.2;
 }
 
@@ -33,10 +38,32 @@ body{
 
 }
 
+.bannerText-size{
+    font-size: 1.8rem;
+    line-height: 1.2rem;
+    font-weight: 600;
+}
+
+.slick-arrow{
+    display: none !important;
+}
+.slick-dots{
+    display: none !important;
+}
+
+@media (max-width:767px){
+    .bannerText-size{
+    font-size: 1.625rem;
+    line-height: 1.2rem;
+    font-weight: 600;
+
+}
+}
+
 @media (max-width:640px){
 
 .headings-font-size{
-    font-size: 2.4rem ;
+    font-size: 2.4rem ; /* 40px */
     line-height: 1.2;
 }
 .text-font-size{

@@ -1,10 +1,11 @@
 import React from 'react'
+import ContactPage from './index'
 
 const page = () => {
   return (
-    <div>
-        Contact Us
-    </div>
+    <>
+    <ContactPage/>
+    </>
   )
 }
 

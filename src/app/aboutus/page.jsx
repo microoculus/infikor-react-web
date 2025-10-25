@@ -1,8 +1,11 @@
 import React from 'react'
+import AboutPage from './index'
 
 const page = () => {
   return (
-    <div>About Us</div>
+    <>
+      <AboutPage/>
+    </>
   )
 }
 

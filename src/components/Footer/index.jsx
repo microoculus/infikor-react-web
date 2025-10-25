@@ -86,8 +86,8 @@ export const Footer = () => {
             </ul>
           </div>
           {/* Menu List start */}
-          <div className="md:p-8 max-md:pl-8 max-md:pb-8 col-span-1">
-            <h5 className="text-white font-[--secondary-font] font-semibold text-[1.43rem] mb-1">
+          <div className="md:p-8 max-md:pl-8 max-md:pb-3 col-span-1 lg:place-items-center">
+            <h5 className="text-white secondary-font font-medium text-xl mb-1 lg:-ml-8">
               Menu
             </h5>
             <ul className="text-white text-sm">
@@ -101,8 +101,8 @@ export const Footer = () => {
             </ul>
           </div>
           {/* Support List start */}
-          <div className="md:p-8 max-md:pl-8 max-md:pb-8 col-span-1">
-            <h5 className="text-white font-[--secondary-font] font-semibold text-[1.43rem] mb-1">
+          <div className="md:p-8 max-md:pl-8 max-md:pb-8 col-span-1 lg:place-items-center">
+            <h5 className="text-white secondary-font font-medium text-xl mb-1 lg:-ml-15">
               Support
             </h5>
             <ul className="text-white text-sm">

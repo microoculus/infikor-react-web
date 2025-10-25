@@ -26,7 +26,7 @@ const Navbar = () => {
 
   return (
     <header className="h-16">
-      <nav className="fixed top-0 w-full px-8 lg:py-5 md:py-3.5 max-md:pt-3 max-md:px-3 shadow-sm navbar bg-white z-10">
+      <nav className="fixed top-0 w-full px-8 md:py-5 max-md:pt-3 max-md:px-3 shadow-sm navbar bg-white z-50">
         <div className="flex justify-between items-center">
           <Link href={'/'}>
           <Image
@@ -168,6 +168,7 @@ const Navbar = () => {
                 <Link
                   href="/"
                   className={`block ${pathname == "/" ? "active" : ""}`}
+                  onClick={handleNavMenuShow}
                 >
                   Home
                 </Link>
@@ -176,6 +177,7 @@ const Navbar = () => {
                 <Link
                   href="/aboutus"
                   className={`block ${pathname == "/aboutus" ? "active" : ""}`}
+                  onClick={handleNavMenuShow}
                 >
                   About Us
                 </Link>
@@ -186,14 +188,17 @@ const Navbar = () => {
                   className={`block ${
                     pathname == "/subsidiaries" ? "active" : ""
                   }`}
+                  onClick={handleNavMenuShow}
+
                 >
                   Subsidiaries
                 </Link>
               </li>
               <li className="hover:[color:var(--hover-color)] pl-4 max-lg:pl-5">
                 <Link
-                  href="/blog"
-                  className={`block ${pathname == "/blog" ? "active" : ""}`}
+                  href="/blogs"
+                  className={`block ${pathname == "/blogs" ? "active" : ""}`}
+                  onClick={handleNavMenuShow}
                 >
                   Blog & News
                 </Link>
@@ -204,6 +209,7 @@ const Navbar = () => {
                   className={`block ${
                     pathname == "/contactus" ? "active" : ""
                   }`}
+                  onClick={handleNavMenuShow}
                 >
                   Contact Us
                 </Link>
