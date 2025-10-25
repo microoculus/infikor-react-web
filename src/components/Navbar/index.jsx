@@ -70,9 +70,9 @@ const Navbar = () => {
             </li>
             <li>
               <Link
-                href="/blog"
+                href="/blogs"
                 className={`hover:[color:var(--hover-color)] ${
-                  pathname == "/blog" ? "active" : ""
+                  pathname == "/blogs" ? "active" : ""
                 }`}
               >
                 Blog & News

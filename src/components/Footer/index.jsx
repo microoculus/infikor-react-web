@@ -63,7 +63,7 @@ export const Footer = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 max-sm:px-0">
         {/* row 1 */}
         <div className="grid grid-cols-3 max-md:grid-cols-1 gap-4 pt-6">
-          <div className="p-8 col-span-1">
+          <div className="p-8 col-span-1 max-lg:col-span-2 max-md:col-span-1">
             <Image
               src={footerLogo}
               alt="footerlogo"
