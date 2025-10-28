@@ -21,16 +21,16 @@ const LeaderShipBlock = () => {
           <Image
             src={jaimon}
             alt="leader1 img"
-            className="w-75 rounded-xl" // {/*w-[100%] max-md:w-[80%] max-sm:w-[90%] */}
+            className="w-80 rounded-xl" // {/*w-[100%] max-md:w-[80%] max-sm:w-[90%] */}
           ></Image>
-          <h5 className='text-center mt-5 text-xl font-medium secondary-font'>Dr. Jaimon John Soman</h5>
+          <h5 className='text-center mt-5 text-xl font-medium secondary-font px-0'>Dr. Jaimon John Soman</h5>
           <p className='text-center font-light opacity-70 pt-1'>Founder & CEO </p>
           </div>
           <div>
             <Image
             src={ajiChacko}
             alt="leader2 img"
-            className="w-75 rounded-xl" 
+            className="w-80 rounded-xl" 
           ></Image>
           <h5 className='text-center mt-5 text-xl font-medium secondary-font'>Aji Chacko Abraham</h5>
           <p className='text-center font-light opacity-70 pt-1'>Chief Operating Officer</p>

@@ -6,25 +6,25 @@ const LoaderContext = createContext();
 
 export function LoaderProvider({ children }) {
   const [isLoading, setLoading] = useState(true);
-  const [showContent,setShowContent] = useState(false)
+  const [showContent, setShowContent] = useState(false);
 
   //Useffect is used manage the fade-out and fade-in effect and loading of components
-   const triggerLoader = ()=>{
-    setLoading(true)
-    setShowContent(false)
-    let loadOff = setTimeout(()=>{
-      setLoading(false)
+  const triggerLoader = () => {
+    setLoading(true);
+    setShowContent(false);
+    let loadOff = setTimeout(() => {
+      setLoading(false);
       setTimeout(() => setShowContent(true), 50);
-    },400)
-    return ()=>clearTimeout(loadOff)
-  }
+    }, 300);
+    return () => clearTimeout(loadOff);
+  };
 
   return (
-    <LoaderContext.Provider value={{ isLoading,showContent,triggerLoader }}>
+    <LoaderContext.Provider value={{ isLoading, showContent, triggerLoader }}>
       {children}
     </LoaderContext.Provider>
   );
 }
 
-//Custom hook for simply importing on all pages
+//Custom hook for simply import context
 export const useLoader = () => useContext(LoaderContext);

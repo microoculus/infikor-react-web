@@ -14,22 +14,22 @@ export const Footer = () => {
     {
       name: "Youtube",
       icon: youtubeIcon,
-      link: "",
+      link: "https://www.youtube.com",
     },
     {
       name: "Twitter",
       icon: twitterIcon,
-      link: "",
+      link: "https://x.com",
     },
     {
       name: "Instagram",
       icon: InstagramIcon,
-      link: "",
+      link: "https://www.instagram.com/sky_pharma_/",
     },
     {
       name: "Facebook",
       icon: fbIcon,
-      link: "",
+      link: "https://www.facebook.com/skypharmaworld",
     },
   ];
 
@@ -77,7 +77,7 @@ export const Footer = () => {
             {/* Social media Icons */}
             <ul className="flex gap-3.5 mt-5 max-md:place-content-center">
               {footerIcons?.map((data, index) => (
-                <li key={index}>
+                <li key={index} className="hover:bg-[var(--hover-color)] rounded-2xl transition-colors duration-500">
                   <Link href={data.link} target="_blank">
                     <Image src={data.icon} alt={data.name}></Image>
                   </Link>

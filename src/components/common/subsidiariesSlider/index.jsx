@@ -11,7 +11,26 @@ import { subsidiariesData } from "@/data/siteData";
 const Slider = dynamic(() => import("react-slick"), { ssr: false });
 
 const SubsidiariesSlider = ({page}) => {
-  const [sliderCount, setSliderCount] = useState(0);
+  const [sliderCount, setSliderCount] = useState(0); // To enable or Disable prev/next - arrows according to slider Count
+  const [slidesToShow, setSlidesToShow] = useState(4); // default until detected
+
+  // Detect screen width before slider loads (used because React-slick failed to detect screen width initial loading)
+  useEffect(() => {
+    const updateSlidesToShow = () => {
+      const width = window.innerWidth;
+      if (width < 480) setSlidesToShow(2);
+      else if (width < 885) setSlidesToShow(2);
+      else if (width < 1024) setSlidesToShow(3);
+      else if (width < 1280) setSlidesToShow(4);
+      else setSlidesToShow(4);
+    };
+
+    updateSlidesToShow();
+    window.addEventListener("resize", updateSlidesToShow);
+
+    return () => window.removeEventListener("resize", updateSlidesToShow);
+  }, []);
+
 
   // Custom arrows
 
@@ -41,7 +60,7 @@ const SubsidiariesSlider = ({page}) => {
     dots: true,
     infinite: true,
     speed: 500,
-    slidesToShow: 2,
+    slidesToShow: slidesToShow,
     slidesToScroll: 1,
     nextArrow: sliderCount == subsidiariesData.length - 1 ? "" : <NextArrow />,
     prevArrow: sliderCount == 0 ? "" : <PrevArrow />,

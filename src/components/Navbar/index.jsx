@@ -90,14 +90,14 @@ const Navbar = () => {
             </li>
             {/* Globe icons shows on large devices otherwise hidden */}
             <li>
-              <div className="flex relative gap-2 max-lg:hidden">
-                <Image src={globeIcon} alt="globeIcon"></Image>
+              <div className="relative max-lg:hidden">
+                
                 <button
-                  className="flex hover:cursor-pointer"
+                  className="flex gap-1.5 hover:cursor-pointer"
                   role="button"
                   onClick={handleGlobalLangShow}
                 >
-                  Global
+                  <Image src={globeIcon} alt="globeIcon"></Image><span>Global</span>
                 </button>
               </div>
             </li>
@@ -127,14 +127,13 @@ const Navbar = () => {
 
           <div className="flex gap-3 lg:hidden">
             {/* Global group start */}
-            <div className="flex gap-2">
-              <Image src={globeIcon} alt="globeIcon"></Image>
+            <div className="flex">
               <button
-                className="pt-1 flex hover:cursor-pointer"
+                className="pt-1 flex gap-x-1.5 hover:cursor-pointer"
                 role="button"
                 onClick={handleGlobalLangShow}
               >
-                Global
+                <Image src={globeIcon} alt="globeIcon"></Image><span>Global</span>
               </button>
             </div>
             {/* Global group end */}
