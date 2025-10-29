@@ -60,7 +60,7 @@ export const Footer = () => {
     <footer className="relative bottom-0 primary-bg-color w-full h-fit">
       {/*[26.175rem] */}
       {/* Main Content Area */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 max-sm:px-0">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 xl:px-0 lg:px-8 max-sm:px-0">
         {/* row 1 */}
         <div className="grid grid-cols-3 max-md:grid-cols-1 gap-4 pt-6">
           <div className="p-8 col-span-1 max-lg:col-span-2 max-md:col-span-1">
@@ -69,7 +69,7 @@ export const Footer = () => {
               alt="footerlogo"
               className="max-md:mx-auto"
             ></Image>
-            <p className="font-light text-white text-sm mt-5 max-md:pt-4 leading-6 tracking-wider max-md:text-center">
+            <p className="font-light text-white mt-5 max-md:pt-4 leading-6 tracking-wider max-md:text-center">
               INFIKOR Holdings, headquartered in Dubai and established in 2022,
               is a visionary investment and strategic management group focused
               on advancing global healthcare.
@@ -87,10 +87,10 @@ export const Footer = () => {
           </div>
           {/* Menu List start */}
           <div className="md:p-8 max-md:pl-8 max-md:pb-3 col-span-1 lg:place-items-center">
-            <h5 className="text-white secondary-font font-medium text-xl mb-1 lg:-ml-8">
+            <h5 className="text-white secondary-font font-medium text-xl mb-1 lg:-ml-10.5">
               Menu
             </h5>
-            <ul className="text-white text-sm">
+            <ul className="text-white">
               {footerMenu?.map((data, index) => {
                 return (
                   <li key={index} className="py-2">
@@ -101,11 +101,11 @@ export const Footer = () => {
             </ul>
           </div>
           {/* Support List start */}
-          <div className="md:p-8 max-md:pl-8 max-md:pb-8 col-span-1 lg:place-items-center">
-            <h5 className="text-white secondary-font font-medium text-xl mb-1 lg:-ml-15">
+          <div className="lg:pt-8 md:p-8 md:pt-0 max-md:pl-8 max-md:pb-8 col-span-1 lg:place-items-center">
+            <h5 className="text-white secondary-font font-medium text-xl mb-1 lg:-ml-20">
               Support
             </h5>
-            <ul className="text-white text-sm">
+            <ul className="text-white">
               <li className="py-2 flex items-center">
                 <Image src={mailIcon} alt="email" className="mr-2" />
                 <Link href="mailto:info@infikor.com">info@infikor.com</Link>

@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useRef, useEffect } from "react";
 import { VectorMap } from "@react-jvectormap/core";
 import { worldMill } from "@react-jvectormap/world";
 import markerIcon from "../../../../public/img/home/map-point.svg";
@@ -39,29 +39,13 @@ const markers = selectPoint.map((point) => {
 });
 
 const selectedRegions = [
-  "BJ",
-  "GE",
-  "GH",
-  "MD",
-  "UZ",
-  "ML",
-  "MY",
-  "NE",
-  "CI",
-  "CM",
-  "KG",
-  "SN",
-  "TM",
-  "TJ",
-  "TG",
-  "AE",
-  "IN",
-  "AZ",
-  "UA",
-  "QA",
-];
+  "BJ", "GE", "GH", "MD", "UZ", "ML", "MY", "NE", "CI", "CM",
+  "KG", "SN", "TM", "TJ", "TG", "AE", "IN", "AZ", "UA", "QA",
+]
 
 export default function WorldMap() {
+  const mapRef = useRef(null);
+
   // Fill the hovered country region
   const regionFillValues = {};
   selectedRegions.forEach((code) => {
@@ -72,12 +56,9 @@ export default function WorldMap() {
     <div className="map-container">
       <VectorMap
         map={worldMill}
+        mapRef={mapRef}
         backgroundColor="#fff"
         zoomOnScroll={false}
-        containerStyle={{
-          width: "100%",
-          height: "100%",
-        }}
         regionStyle={{
           initial: {
             fill: "#e1e1e1",
@@ -109,7 +90,6 @@ export default function WorldMap() {
           initial: {
             image: markerIcon.src,
             fill: "#6597ff",
-            r: 6,
             cursor: "pointer",
             "image-opacity": 1,
           },
@@ -119,7 +99,6 @@ export default function WorldMap() {
           //   "image-opacity": 1,
           // },
         }}
-        onRender={(map) => (mapRef.current = map)}
         onRegionTipShow={(e) => e.preventDefault()}
         onRegionOver={(e) => e.preventDefault()}
         onMarkerTipShow={(_, label, index) => {

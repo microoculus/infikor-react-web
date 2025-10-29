@@ -23,7 +23,7 @@ const BlogViewPage = ({ data }) => {
           alt={data.image.src.split("/").at(-1).split(".")[0] || "blogImg"}
           className="xl:w-[62%] object-cover py-12 md:w-[80%] max-md:w-[100%]"
         ></Image>
-        <p className="text-font-size opacity-65 md:!leading-9 max-sm:!leading-6">
+        <p className="xl:!text-lg text-font-size opacity-65 md:!leading-9 max-sm:!leading-7">
           {data.description}
         </p>
         {/* Blog View Content more Details Link Starts */}

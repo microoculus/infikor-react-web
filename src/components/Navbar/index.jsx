@@ -32,12 +32,12 @@ const Navbar = () => {
           <Image
             src={logo}
             alt="navLogo"
-            className="md:w-32 md:h-12 p-0.5 max-md:w-27 max-md:h-10"
+            className="md:w-32 md:h-12 p-0.5 max-md:w-30 max-md:h-11.5"
           >
           </Image>
           </Link>
           
-          <ul className="hidden lg:flex space-x-8 leading-10 text-md font-normal">
+          <ul className="hidden lg:flex space-x-8 leading-10 text-lg font-normal">
             <li>
               <Link
                 href="/"
@@ -133,7 +133,7 @@ const Navbar = () => {
                 role="button"
                 onClick={handleGlobalLangShow}
               >
-                <Image src={globeIcon} alt="globeIcon"></Image><span>Global</span>
+                <Image src={globeIcon} alt="globeIcon"></Image><span className="text-lg">Global</span>
               </button>
             </div>
             {/* Global group end */}
@@ -162,7 +162,7 @@ const Navbar = () => {
             }`}
           >
             {/* add hidden here later */}
-            <ul className="bg-white mt-1 max-lg:pt-2 shadow-lg leading-10 text-sm font-medium h-screen">
+            <ul className="bg-white mt-1 max-lg:pt-2 shadow-lg leading-10 font-medium h-screen">
               <li className="hover:[color:var(--hover-color)] pl-4 max-lg:pl-5">
                 <Link
                   href="/"
