@@ -20,7 +20,7 @@ const SubsidiariesViewPage = ({ data }) => {
           <h1 className="text-[2.625rem] leading-[1.2] headings-font-size primary-text-color secondary-font font-medium">
             Core Areas: {data.title}
           </h1>
-          <p className="text-lg max-md:text-[1rem] leading-8.5 max-sm:!leading-6 pt-6 opacity-70">
+          <p className="text-font-size leading-7.5 max-sm:!leading-6 pt-6 opacity-70">
             {data.description}
           </p>
         </div>
@@ -30,28 +30,28 @@ const SubsidiariesViewPage = ({ data }) => {
 
         <div className="col-span-1 max-md:pt-8">
           <h5 className="pb-2.5 text-xl font-medium">Contact Details</h5>
-          <h6 className="text-lg max-md:text-[1rem] font-medium">Address</h6>
-          <p className="text-lg max-md:text-[1rem] pb-4 opacity-65 max-sm:!leading-5 max-sm:pt-1.5">
+          <h6 className="text-font-size font-medium">Address</h6>
+          <p className="text-font-size pb-4 opacity-65 max-sm:!leading-5 max-sm:pt-1.5">
             {data.contactDetails.address}
           </p>
-          <h6 className="text-lg max-md:text-[1rem] font-medium">Phone</h6>
+          <h6 className="text-font-size font-medium">Phone</h6>
           <Link
             href={`tel:${data.contactDetails.phone_num1}`}
-            className="primary-text-color text-lg max-md:text-[1rem] py-5 max-sm:!leading-7"
+            className="primary-text-color text-font-size py-5 max-sm:!leading-7"
           >
             {data.contactDetails.phone_num1}
           </Link>
-          <h6 className="pt-4 text-lg max-md:text-[1rem] font-medium">Email</h6>
+          <h6 className="pt-4 text-font-size font-medium">Email</h6>
           <Link
             href={`mailto:${data.contactDetails.email}`}
-            className="primary-text-color text-lg max-md:text-[1rem] py-5 max-sm:!leading-7"
+            className="primary-text-color text-font-size py-5 max-sm:!leading-7"
           >
             {data.contactDetails.email}
           </Link>
-          <h6 className="pt-4 text-lg max-md:text-[1rem] font-medium">Web</h6>
+          <h6 className="pt-4 text-font-size font-medium">Web</h6>
           <Link
             href={`${data.contactDetails.web}`}
-            className="primary-text-color text-lg max-md:text-[1rem] max-sm:!leading-7"
+            className="primary-text-color text-font-size max-sm:!leading-7"
             target="_blank"
           >
             {data.contactDetails.web}

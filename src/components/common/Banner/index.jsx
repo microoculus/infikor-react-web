@@ -13,7 +13,7 @@ const CommonBanner = ({ bannerImg,bannerTitle, isSubsidiariesViewsPage, companyl
         }  object-cover brightness-50`}
       ></Image>
       {isSubsidiariesViewsPage ? (
-        <div className="absolute top-[22%] xl:left-[37%] lg:left-[32%] max-lg:left-[29%] max-md:left-[25%] max-sm:left-[14%] font-[--secondary-font] text-white bannerText-size">
+        <div className="absolute top-[22%] xl:left-[37%] lg:left-[32%] max-lg:left-[29%] max-md:left-[25%] max-sm:left-[12%] max-[400px]:!left-[1.5%] font-[--secondary-font] text-white bannerText-size">
           <div className="grid grid-cols-1 place-items-center">
             <Image
               src={companylogo.image || ''}
@@ -24,7 +24,7 @@ const CommonBanner = ({ bannerImg,bannerTitle, isSubsidiariesViewsPage, companyl
           <h5 className="text-[1.8rem] pt-4.5 text-center">{companylogo.name || 'NoDataFound'}</h5>
         </div>
       ) : (
-        <div className="absolute top-[45%] left-[8%] max-sm:left-[38%] secondary-font !font-normal text-white bannerText-size">
+        <div className="absolute top-[45%] left-[8%] max-sm:left-[38%] max-[400px]:!left-[34%] secondary-font !font-normal text-white bannerText-size">
           <div className="grid grid-cols-1">
             <h3>{bannerTitle}</h3>
           </div>

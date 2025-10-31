@@ -65,7 +65,7 @@ const SubsidiariesCard = ({ data, page }) => {
             </p>
           )}
           {page == "contact" && (
-            <div className="flex flex-col gap-y-1 text-sm primary-text-color hover:text-black transition-colors duration-500">
+            <div className="flex flex-col gap-y-1 text-sm primary-text-color hover:text-black transition-colors duration-500 break-words overflow-hidden">
               {items?.contactDetails?.phone_num1 != "" && (
                 <Link href={`tel:${items?.contactDetails?.phone_num1}`}>
                   {items?.contactDetails?.phone_num1}

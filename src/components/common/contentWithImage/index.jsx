@@ -4,7 +4,7 @@ import ReadMoreBtn from "@/components/home/Button/index";
 
 const ContentWithImageBlock = ({ data, page }) => {
   return (
-    <section className={`grid grid-cols-2 place-items-center ${page =='about' ? 'max-lg:grid-cols-1 md:px-[4.5rem]':'max-md:grid-cols-1 md:px-[3.5rem]'} lg:px-[5.5rem] max-md:px-[3.5rem] max-2xl:space-x-15 max-md:space-x-0 lg:py-[6.25rem] max-sm:px-3.5 max-lg:pt-[3.25rem] ${page=='home'?'max-md:pt-[3.25rem] max-sm:pt-[8.1rem]':'max-md:pt-[2.5rem]'} max-lg:pb-[2.3rem]`}>
+    <section className={`grid grid-cols-2 place-items-center ${page =='about' ? 'max-lg:grid-cols-1 md:px-[4.5rem] max-sm:!pb-[0rem]':'max-md:grid-cols-1 md:px-[3.5rem]'} lg:px-[5.5rem] max-md:px-[3.5rem] max-2xl:space-x-15 max-md:space-x-0 lg:py-[6.25rem] max-sm:px-3.5 max-lg:pt-[3.25rem] ${page=='home'?'max-md:pt-[3.25rem] max-sm:pt-[8.1rem]':'max-md:pt-[2.5rem]'} max-lg:pb-[2.3rem]`}>
       <div className={`${page=='about'? 'order-2':''}`}> {/* Change the order of grid cols according to page */}
         <h5 className="pb-2.5 text-xl font-medium">{data.heading}</h5>
         <h1 className="text-[2.625rem] leading-[1.2] primary-text-color secondary-font font-medium">

@@ -1,11 +1,13 @@
 .map-container {
-  aspect-ratio: 16/9 !important;
+  aspect-ratio: 2/1 !important;
   position: relative;
+  overflow: hidden;
 }
 
 .jvectormap-container{
-  max-width: 100% !important;
-  max-height: 100%;
+  /* max-width: 100% !important; */
+  /* max-height: 100%; */
+  background-position: center !important;
   
 }
 
@@ -56,6 +58,23 @@
   z-index: 1000;
 }
 
+/* Ctrl+Scroll message */
+#ctrl-message {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0,0,0,0.8);
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  pointer-events: none;
+  display: none;
+  white-space: nowrap;
+  z-index: 1000;
+}
+
 
 @media (max-width: 768px) {
   .jvectormap-marker {
@@ -72,5 +91,9 @@
     padding: 4px 8px !important;
     transform: translate(50%, -20%) !important;
 
+  }
+  #ctrl-message {
+    font-size: 12px;
+    padding: 6px 12px;
   }
 }

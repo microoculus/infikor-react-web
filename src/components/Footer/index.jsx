@@ -69,7 +69,7 @@ export const Footer = () => {
               alt="footerlogo"
               className="max-md:mx-auto"
             ></Image>
-            <p className="font-light text-white mt-5 max-md:pt-4 leading-6 tracking-wider max-md:text-center">
+            <p className="font-light text-white text-sm mt-5 max-md:pt-4 leading-6 tracking-wider max-md:text-center">
               INFIKOR Holdings, headquartered in Dubai and established in 2022,
               is a visionary investment and strategic management group focused
               on advancing global healthcare.
@@ -87,10 +87,10 @@ export const Footer = () => {
           </div>
           {/* Menu List start */}
           <div className="md:p-8 max-md:pl-8 max-md:pb-3 col-span-1 lg:place-items-center">
-            <h5 className="text-white secondary-font font-medium text-xl mb-1 lg:-ml-10.5">
+            <h5 className="text-white secondary-font font-medium text-xl mb-1 lg:-ml-9.5">
               Menu
             </h5>
-            <ul className="text-white">
+            <ul className="text-white text-[0.95rem]">
               {footerMenu?.map((data, index) => {
                 return (
                   <li key={index} className="py-2">
@@ -102,10 +102,10 @@ export const Footer = () => {
           </div>
           {/* Support List start */}
           <div className="lg:pt-8 md:p-8 md:pt-0 max-md:pl-8 max-md:pb-8 col-span-1 lg:place-items-center">
-            <h5 className="text-white secondary-font font-medium text-xl mb-1 lg:-ml-20">
+            <h5 className="text-white secondary-font font-medium text-xl mb-1 lg:-ml-18">
               Support
             </h5>
-            <ul className="text-white">
+            <ul className="text-white text-[0.95rem]">
               <li className="py-2 flex items-center">
                 <Image src={mailIcon} alt="email" className="mr-2" />
                 <Link href="mailto:info@infikor.com">info@infikor.com</Link>

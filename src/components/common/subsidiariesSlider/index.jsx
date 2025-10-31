@@ -19,7 +19,7 @@ const SubsidiariesSlider = ({page}) => {
     const updateSlidesToShow = () => {
       const width = window.innerWidth;
       if (width < 480) setSlidesToShow(2);
-      else if (width < 885) setSlidesToShow(2);
+      else if (width < 885) setSlidesToShow(3);
       else if (width < 1024) setSlidesToShow(3);
       else if (width < 1280) setSlidesToShow(4);
       else setSlidesToShow(4);
@@ -100,7 +100,7 @@ const SubsidiariesSlider = ({page}) => {
       {
         breakpoint: 885,
         settings: {
-          slidesToShow: 2,
+          slidesToShow: 3,
           slidesToScroll: 1,
         },
       },
@@ -126,7 +126,7 @@ const SubsidiariesSlider = ({page}) => {
         {/* To get individual Cards in the sliders providing map func here and passing the data as a array of single object **[items]** in subsidiaries card component */}
         {subsidiariesData?.map((items, index) => {
           return (
-            <div className="px-3" key={index}>
+            <div className="px-3 py-2" key={index}>
               <SubsidiariesCard data={[items]} page={page} />
             </div>
           );

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useEffect } from "react";
+import React, { useEffect,useState,useRef } from "react";
 import { VectorMap } from "@react-jvectormap/core";
 import { worldMill } from "@react-jvectormap/world";
 import markerIcon from "../../../../public/img/home/map-point.svg";
@@ -44,21 +44,89 @@ const selectedRegions = [
 ]
 
 export default function WorldMap() {
-  const mapRef = useRef(null);
 
+  const containerRef = useRef(null);
+  const [showCtrlMessage, setShowCtrlMessage] = useState(false);
+  const ctrlMessageTimeoutRef = useRef(null);
+  const allowZoomRef = useRef(false);
+
+  //Handle Zoom
+  useEffect(() => {
+    const handleWheel = (e) => {
+      const mapContainer = containerRef.current;
+      const isOverMap = mapContainer && (e.target.closest('.map-container') || e.target.closest('.jvectormap-container'));
+      
+      if (!isOverMap) return;
+
+      if (e.ctrlKey || e.metaKey) {
+        // Allow zoom
+        allowZoomRef.current = true;
+        e.preventDefault(); // Prevent browser zoom 
+        
+        setShowCtrlMessage(false);
+        if (ctrlMessageTimeoutRef.current) {
+          clearTimeout(ctrlMessageTimeoutRef.current);
+        }
+      } else {
+        // Block zoom
+        e.preventDefault();
+        e.stopPropagation();
+        allowZoomRef.current = false;
+        
+        setShowCtrlMessage(true);
+        
+        if (ctrlMessageTimeoutRef.current) {
+          clearTimeout(ctrlMessageTimeoutRef.current);
+        }
+        
+        ctrlMessageTimeoutRef.current = setTimeout(() => {
+          setShowCtrlMessage(false);
+        }, 1500);
+      }
+    };
+
+    // Capture Scroll Event
+    window.addEventListener('wheel', handleWheel, { passive: false, capture: true });
+    
+    return () => {
+      window.removeEventListener('wheel', handleWheel, { capture: true });
+      if (ctrlMessageTimeoutRef.current) {
+        clearTimeout(ctrlMessageTimeoutRef.current);
+      }
+    };
+  }, []);
+
+  //Scroll Event Handler
+  const handleMapWheel = (e) => {
+    // This is jVectorMap's internal wheel handler
+    if (!allowZoomRef.current) {
+      console.log('Blocking jVectorMap zoom');
+      e.preventDefault();
+      e.stopPropagation();
+      return false;
+    }
+    console.log('Allowing jVectorMap zoom');
+  };
+  
   // Fill the hovered country region
   const regionFillValues = {};
   selectedRegions.forEach((code) => {
     regionFillValues[code] = "var(--bg-primary)"; // uses their CSS variable colour
   });
 
+
   return (
-    <div className="map-container">
+    <div ref={containerRef} className="map-container px-20 max-sm:px-10" onWheel={handleMapWheel}>
+      {showCtrlMessage && (
+        <div id="ctrl-message" style={{ display: 'block' }}>
+          Hold Ctrl + Scroll to zoom
+        </div>
+      )}
+      
       <VectorMap
         map={worldMill}
-        mapRef={mapRef}
         backgroundColor="#fff"
-        zoomOnScroll={false}
+        zoomOnScroll={true}
         regionStyle={{
           initial: {
             fill: "#e1e1e1",

@@ -1,5 +1,5 @@
 "use client";
-import React,{useState} from "react";
+import React,{useState,useEffect} from "react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { HiOutlineChevronLeft,HiOutlineChevronRight } from "react-icons/hi";
@@ -12,6 +12,25 @@ const Slider = dynamic(() => import("react-slick"), { ssr: false });
 const CardSlider = ({ data }) => {
 
   const [sliderCount,setSliderCount] = useState(0)
+  const [slidesToShow, setSlidesToShow] = useState(4); // default until detected
+  
+    // Detect screen width before slider loads (used because React-slick failed to detect screen width initial loading)
+    useEffect(() => {
+      const updateSlidesToShow = () => {
+        const width = window.innerWidth;
+        if (width < 480) setSlidesToShow(1);
+        else if (width < 600) setSlidesToShow(2);
+        else if (width < 768) setSlidesToShow(2);
+        else if (width < 1024) setSlidesToShow(3);
+        else if (width < 1280) setSlidesToShow(2);
+        else setSlidesToShow(2);
+      };
+  
+      updateSlidesToShow();
+      window.addEventListener("resize", updateSlidesToShow);
+  
+      return () => window.removeEventListener("resize", updateSlidesToShow);
+    }, []);
 
   // Custom arrows
 const NextArrow = ({ onClick }) => (
@@ -37,7 +56,7 @@ const PrevArrow = ({ onClick }) => (
     dots: true,
     infinite: true,
     speed: 500,
-    slidesToShow: 2,
+    slidesToShow: slidesToShow,
     slidesToScroll: 1,
     nextArrow: sliderCount == data.length-2? '': <NextArrow />,
     prevArrow: sliderCount == 0 ? '':<PrevArrow />,
@@ -75,7 +94,7 @@ const PrevArrow = ({ onClick }) => (
       {
         breakpoint: 600,
         settings: {
-          slidesToShow: 1,
+          slidesToShow: 2,
           slidesToScroll: 1,
         },
       },
