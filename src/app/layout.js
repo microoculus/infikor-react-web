@@ -40,11 +40,11 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <body className={`${roboto.variable} ${dm_serif.variable} antialiased`}>
         <LoaderProvider>
-          <LoaderWrapper>
             <Navbar />
+          <LoaderWrapper>
             {children}
-            <Footer />
           </LoaderWrapper>
+            <Footer />
         </LoaderProvider>
       </body>
     </html>

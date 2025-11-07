@@ -1,5 +1,5 @@
 "use client";
-import React,{useEffect} from "react";
+import React, { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { useLoader } from "../context/LoaderContext";
 import Loader from "./loader"; //spinner loader
@@ -9,18 +9,29 @@ const LoaderWrapper = ({ children }) => {
   const { isLoading, showContent, triggerLoader } = useLoader();
   const pathname = usePathname(); // Here it is used to achieve the loading effect while click on browser back/prev button
 
+  const [isMounted, setIsMounted] = useState(false);
+
   useEffect(() => {
-    triggerLoader();
-  }, [pathname]);
+    setIsMounted(true);
+  }, []);
+
+  useEffect(() => {
+    if (isMounted) {
+      triggerLoader();
+    }
+  }, [pathname, isMounted]);
 
   return (
     <>
-      {isLoading ? (
-        <Loader />
-      ) : (
-        <div className={`page-content ${showContent ? "show" : ""}`}>
-          {/* Pages as children */}
-          {children} 
+      {/* Pages - To achieve ssr providing like this else it become csr (if Wrap inside loader) */}
+      <div className={`page-content ${showContent ? "show" : ""}`}>
+        {/* Pages as children */}
+        {children}
+      </div>
+      {/* Loader */}
+      {isMounted && isLoading && (
+        <div className="fixed inset-0 bg-white z-50 flex items-center justify-center">
+          <Loader />
         </div>
       )}
     </>
@@ -28,3 +39,12 @@ const LoaderWrapper = ({ children }) => {
 };
 
 export default LoaderWrapper;
+
+// {isLoading ? (
+//         <Loader />
+//       ) : (
+//         <div className={`page-content ${showContent ? "show" : ""}`}>
+//           {/* Pages as children */}
+//           {children}
+//         </div>
+//       )}

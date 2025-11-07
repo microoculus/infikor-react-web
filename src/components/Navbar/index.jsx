@@ -32,7 +32,7 @@ const Navbar = () => {
           <Image
             src={logo}
             alt="navLogo"
-            className="md:w-32 md:h-12 p-0.5 max-md:w-30 max-md:h-11.5"
+            className="md:w-32 md:h-12 p-0.5 max-md:w-30 max-md:h-11.5 max-sm:w-28 max-sm:h-11"
           >
           </Image>
           </Link>
@@ -97,7 +97,7 @@ const Navbar = () => {
                   role="button"
                   onClick={handleGlobalLangShow}
                 >
-                  <Image src={globeIcon} alt="globeIcon"></Image><span>Global</span>
+                  <Image src={globeIcon} alt="globeIcon"></Image><span className="primary-text-color hover:!text-black transition-colors duration-300">Global</span>
                 </button>
               </div>
             </li>
@@ -133,7 +133,7 @@ const Navbar = () => {
                 role="button"
                 onClick={handleGlobalLangShow}
               >
-                <Image src={globeIcon} alt="globeIcon"></Image><span className="text-font-size max-sm:!text-[1rem] max-sm:pt-1">Global</span>
+                <Image src={globeIcon} alt="globeIcon"></Image><span className="text-font-size primary-text-color hover:!text-black transition-colors duration-300 max-sm:!text-[1rem] max-sm:pt-1">Global</span>
               </button>
             </div>
             {/* Global group end */}

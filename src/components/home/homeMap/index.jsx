@@ -1,10 +1,17 @@
 "use client";
 
 import React, { useEffect,useState,useRef } from "react";
-import { VectorMap } from "@react-jvectormap/core";
+import dynamic from "next/dynamic";
+// import { VectorMap } from "@react-jvectormap/core";
 import { worldMill } from "@react-jvectormap/world";
 import markerIcon from "../../../../public/img/home/map-point.svg";
 import "./worldMap.css";
+
+// Prevent "self is not defined" error during SSR by disabling server-side rendering
+const VectorMap = dynamic(
+  () => import("@react-jvectormap/core").then((mod) => mod.VectorMap),
+  { ssr: false }
+);
 
 const selectPoint = [
   { name: "Ukraine", location: "50.114687906787, 33.16482829110131" },
