@@ -1,17 +1,13 @@
 "use client";
-
-import React, { useEffect,useState,useRef } from "react";
-import dynamic from "next/dynamic";
-// import { VectorMap } from "@react-jvectormap/core";
-import { worldMill } from "@react-jvectormap/world";
-import markerIcon from "../../../../public/img/home/map-point.svg";
-import "./worldMap.css";
-
-// Prevent "self is not defined" error during SSR by disabling server-side rendering
-const VectorMap = dynamic(
-  () => import("@react-jvectormap/core").then((mod) => mod.VectorMap),
-  { ssr: false }
-);
+import React, { useState, useRef, useEffect } from "react";
+import {
+  ComposableMap,
+  Geographies,
+  Geography,
+  Marker,
+  ZoomableGroup,
+} from "react-simple-maps";
+import geoUrl from "../../../../public/customMap.json";
 
 const selectPoint = [
   { name: "Ukraine", location: "50.114687906787, 33.16482829110131" },
@@ -36,150 +32,248 @@ const selectPoint = [
   { name: "Cameroon", location: "5.28565780728903, 12.860675298876155" },
 ];
 
-// Convert to jVectorMap marker format
-const markers = selectPoint.map((point) => {
-  const [lat, lon] = point.location.split(",").map(Number);
-  return {
-    name: point.name,
-    latLng: [lat, lon],
-  };
-});
-
 const selectedRegions = [
-  "BJ", "GE", "GH", "MD", "UZ", "ML", "MY", "NE", "CI", "CM",
-  "KG", "SN", "TM", "TJ", "TG", "AE", "IN", "AZ", "UA", "QA",
-]
+  "BJ",
+  "GE",
+  "GH",
+  "MD",
+  "UZ",
+  "ML",
+  "MY",
+  "NE",
+  "CI",
+  "CM",
+  "KG",
+  "SN",
+  "TM",
+  "TJ",
+  "TG",
+  "AE",
+  "IN",
+  "AZ",
+  "UA",
+  "QA",
+  "BH",
+];
 
-export default function WorldMap() {
+// ISO_A2 code mapping for countries that might have different codes
+const countryCodeMap = {
+  GHA: "GH", 
+  CIV: "CI", 
+  BEN: "BJ", 
+  TGO: "TG", 
+  NER: "NE", 
+  MLI: "ML", 
+  SEN: "SN", 
+  CMR: "CM", 
+  MYS: "MY", 
+  IND: "IN", 
+  ARE: "AE", 
+  QAT: "QA", 
+  BHR: "BH", 
+  UKR: "UA", 
+  MDA: "MD", 
+  GEO: "GE", 
+  AZE: "AZ", 
+  UZB: "UZ", 
+  TKM: "TM", 
+  TJK: "TJ", 
+  KGZ: "KG", 
+};
 
-  const containerRef = useRef(null);
-  const [showCtrlMessage, setShowCtrlMessage] = useState(false);
-  const ctrlMessageTimeoutRef = useRef(null);
-  const allowZoomRef = useRef(false);
+const WorldMap = () => {
+  const [position, setPosition] = useState({ coordinates: [0, 10], zoom: 1 });
+  const [tooltip, setTooltip] = useState({ show: false, name: "", x: 0, y: 0 });
+  const [showZoomWarning, setShowZoomWarning] = useState(false);
+  const [warningTimer, setWarningTimer] = useState(null);
+  const mapContainerRef = useRef(null);
 
-  //Handle Zoom
+  //Below func Prevent the zoom in & zoom out behaviour browser while over the map
   useEffect(() => {
     const handleWheel = (e) => {
-      const mapContainer = containerRef.current;
-      const isOverMap = mapContainer && (e.target.closest('.map-container') || e.target.closest('.jvectormap-container'));
-      
-      if (!isOverMap) return;
-
-      if (e.ctrlKey || e.metaKey) {
-        // Allow zoom
-        allowZoomRef.current = true;
-        e.preventDefault(); // Prevent browser zoom 
-        
-        setShowCtrlMessage(false);
-        if (ctrlMessageTimeoutRef.current) {
-          clearTimeout(ctrlMessageTimeoutRef.current);
-        }
-      } else {
-        // Block zoom
-        e.preventDefault();
-        e.stopPropagation();
-        allowZoomRef.current = false;
-        
-        setShowCtrlMessage(true);
-        
-        if (ctrlMessageTimeoutRef.current) {
-          clearTimeout(ctrlMessageTimeoutRef.current);
-        }
-        
-        ctrlMessageTimeoutRef.current = setTimeout(() => {
-          setShowCtrlMessage(false);
-        }, 1500);
-      }
+      if (e.ctrlKey || e.metaKey) e.preventDefault();
     };
 
-    // Capture Scroll Event
-    window.addEventListener('wheel', handleWheel, { passive: false, capture: true });
-    
+    const container = mapContainerRef.current;
+    if (container) {
+      container.addEventListener("wheel", handleWheel, { passive: false });
+    }
+
     return () => {
-      window.removeEventListener('wheel', handleWheel, { capture: true });
-      if (ctrlMessageTimeoutRef.current) {
-        clearTimeout(ctrlMessageTimeoutRef.current);
+      if (container) {
+        container.removeEventListener("wheel", handleWheel);
       }
     };
   }, []);
 
-  //Scroll Event Handler
-  const handleMapWheel = (e) => {
-    // This is jVectorMap's internal wheel handler
-    if (!allowZoomRef.current) {
-      console.log('Blocking jVectorMap zoom');
-      e.preventDefault();
-      e.stopPropagation();
+  //Show tooltip while hover over marker
+  const handleMarkerEnter = (name, event) => {
+    const rect = event.currentTarget.getBoundingClientRect();
+    setTooltip({
+      show: true,
+      name: name,
+      x: rect.left + rect.width / 2,
+      y: rect.top - 10,
+    });
+  };
+
+  //hide tooltip while hover over marker
+  const handleMarkerLeave = () => {
+    setTooltip({ show: false, name: "", x: 0, y: 0 });
+  };
+
+  const handleWheel = (event) => {
+    if (!event.ctrlKey && !event.metaKey) {
+      event.preventDefault();
+      event.stopPropagation();
+      setShowZoomWarning(true);
+
+      if (warningTimer) {
+        clearTimeout(warningTimer);
+      }
+
+      const timer = setTimeout(() => {
+        setShowZoomWarning(false);
+      }, 2000);
+
+      setWarningTimer(timer);
       return false;
     }
-    console.log('Allowing jVectorMap zoom');
   };
-  
-  // Fill the hovered country region
-  const regionFillValues = {};
-  selectedRegions.forEach((code) => {
-    regionFillValues[code] = "var(--bg-primary)"; // uses their CSS variable colour
+
+  const markers = selectPoint.map((point) => {
+    const [lat, lng] = point.location
+      .split(",")
+      .map((coord) => parseFloat(coord.trim()));
+    return {
+      name: point.name,
+      coordinates: [lng, lat],
+    };
   });
 
-
   return (
-    <div ref={containerRef} className="map-container px-20 max-sm:px-10" onWheel={handleMapWheel}>
-      {showCtrlMessage && (
-        <div id="ctrl-message" style={{ display: 'block' }}>
-          Hold Ctrl + Scroll to zoom
-        </div>
-      )}
-      
-      <VectorMap
-        map={worldMill}
-        backgroundColor="#fff"
-        zoomOnScroll={true}
-        regionStyle={{
-          initial: {
-            fill: "#e1e1e1",
-            "fill-opacity": 1,
-            stroke: "#FFFFFF",
-            "stroke-width": 0.5,
-            strokeOpacity: 1,
-          },
-          hover: {
-            fill: "#e1e1e1",
-            "fill-opacity": 1,
-            cursor: "default",
-          },
-          // selected: { fill: "#444" ,'fill-opacity': 1,},
-          // selectedHover:{
-          //   fill: "#444" ,'fill-opacity': 1,
-          // }
-        }}
-        series={{
-          regions: [
-            {
-              values: regionFillValues,
-              attribute: "fill",
-            },
-          ],
-        }}
-        markers={markers}
-        markerStyle={{
-          initial: {
-            image: markerIcon.src,
-            fill: "#6597ff",
-            cursor: "pointer",
-            "image-opacity": 1,
-          },
-          // hover: {
-          //   fill: "var(--bg-primary)",
-          //   transform: "scale(1.5)",
-          //   "image-opacity": 1,
-          // },
-        }}
-        onRegionTipShow={(e) => e.preventDefault()}
-        onRegionOver={(e) => e.preventDefault()}
-        onMarkerTipShow={(_, label, index) => {
-          label.html(`<strong>${markers[index].name}</strong>`);
-        }}
-      />
-    </div>
+    <>
+      <div
+        className="relative w-full h-full bg-white overflow-hidden"
+        ref={mapContainerRef}
+        onWheel={handleWheel}
+      >
+        {/* Warning message*/}
+        {showZoomWarning && (
+          <div className="absolute -top-1/12 inset-0 flex items-center justify-center pointer-events-none z-50">
+            <div className="bg-gray-900 opacity-85 text-white px-3 py-1.5 rounded-sm text-sm max-sm:text-xs shadow-md">
+              Use Ctrl + scroll to zoom
+            </div>
+          </div>
+        )}
+
+        {/* Main Map Wrapper Starts */}
+        <ComposableMap
+          projection="geoMercator"
+          projectionConfig={{
+            scale: 120,
+            center: [0, 10],
+          }}
+          width={900}
+          height={400}
+          className="aspect-video"
+        >
+          <ZoomableGroup
+            zoom={1}
+            center={position.coordinates}
+            onMoveEnd={()=>{}}
+            filterZoomEvent={(evt) => {
+              return evt.ctrlKey || evt.metaKey;
+            }}
+          >
+            <Geographies geography={geoUrl}>
+              {({ geographies }) =>
+                geographies.map((geo) => {
+                  // Try multiple property fields for country code
+                  const countryCode =
+                    geo.properties.ISO_A2 ||
+                    geo.properties.iso_a2 ||
+                    geo.id ||
+                    countryCodeMap[geo.properties.ISO_A3] ||
+                    countryCodeMap[geo.properties.iso_a3];
+
+                  const isSelected = selectedRegions.includes(countryCode);
+
+                  return (
+                    <Geography
+                      key={geo.rsmKey}
+                      geography={geo}
+                      fill={isSelected ? "#3F4083" : "#e1e1e1"}
+                      stroke="#ffffff"
+                      strokeWidth={0.5}
+                      style={{
+                        default: {
+                          fill: isSelected ? "#3F4083" : "#e1e1e1",
+                          outline: "none",
+                        },
+                        hover: {
+                          fill: isSelected ? "#3F4083" : "#e1e1e1",
+                          outline: "none",
+                        },
+                        pressed: {
+                          fill: isSelected ? "#3F4083" : "#e1e1e1",
+                          outline: "none",
+                        },
+                      }}
+                    />
+                  );
+                })
+              }
+            </Geographies>
+            
+            {/* Map markers Starts */}
+
+            {markers.map((marker, index) => (
+              <Marker key={index} coordinates={marker.coordinates}>
+                <g
+                  onMouseEnter={(e) => handleMarkerEnter(marker.name, e)}
+                  onMouseLeave={handleMarkerLeave}
+                  className="cursor-pointer hover:scale-135 !transition-hover !duration-200"
+                >
+                  <svg
+                    width="10"
+                    height="15"
+                    viewBox="0 0 35 44"
+                    x="-5"
+                    y="-12"
+                  >
+                    <path
+                      d="M17.5 0C27.165 2.73813e-07 35 7.83502 35 17.5C34.9998 30.9797 17.5 43.9863 17.5 43.9863C17.5 43.9863 0.000172748 31.2161 0 17.5C0 7.83502 7.83502 0 17.5 0ZM17.5 11.8242C14.3654 11.8242 11.8242 14.3654 11.8242 17.5C11.8243 20.6345 14.3655 23.1758 17.5 23.1758C20.6345 23.1758 23.1757 20.6345 23.1758 17.5C23.1758 14.3654 20.6346 11.8242 17.5 11.8242Z"
+                      fill="#3b82f6"
+                      stroke="#ffffff"
+                      strokeWidth="1"
+                    />
+                  </svg>
+                </g>
+              </Marker>
+            ))}
+            {/* Map markers Ends */}
+          </ZoomableGroup>
+        </ComposableMap>
+        {/* Main Map Wrapper Ends */}
+
+        {tooltip.show && (
+          <div
+            className="fixed bg-white text-black px-3 py-1 rounded-lg text-sm shadow-lg pointer-events-none z-50 transform -translate-x-1/2 -translate-y-full border border-gray-200"
+            style={{
+              left: `${tooltip.x}px`,
+              top: `${tooltip.y}px`,
+            }}
+          >
+            {tooltip.name}
+            <div className="absolute left-1/2 bottom-0 transform -translate-x-1/2 translate-y-full">
+              <div className="border-4 border-transparent border-t-white"></div>
+            </div>
+          </div>
+        )}
+      </div>
+    </>
   );
-}
+};
+
+export default WorldMap;
