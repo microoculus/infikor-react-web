@@ -1,5 +1,5 @@
 "use client";
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState, useRef, useEffect, useMemo, useCallback } from "react";
 import {
   ComposableMap,
   Geographies,
@@ -87,27 +87,35 @@ const WorldMap = () => {
   const [showZoomWarning, setShowZoomWarning] = useState(false);
   const [warningTimer, setWarningTimer] = useState(null);
   const mapContainerRef = useRef(null);
+  const [isDragging, setIsDragging] = useState(false);
+  
+  // Zoom constraints
+  const minZoom = 0.8;
+  const maxZoom = 8;
+  const zoomStep = 0.5;
 
   //Below func Prevent the zoom in & zoom out behaviour browser while over the map
   useEffect(() => {
-    const handleWheel = (e) => {
-      if (e.ctrlKey || e.metaKey) e.preventDefault();
+    const handleWheelEvent = (e) => {
+      if (e.ctrlKey || e.metaKey) {
+        e.preventDefault();
+      }
     };
 
     const container = mapContainerRef.current;
     if (container) {
-      container.addEventListener("wheel", handleWheel, { passive: false });
+      container.addEventListener("wheel", handleWheelEvent, { passive: false });
     }
 
     return () => {
       if (container) {
-        container.removeEventListener("wheel", handleWheel);
+        container.removeEventListener("wheel", handleWheelEvent);
       }
     };
   }, []);
 
   //Show tooltip while hover over marker
-  const handleMarkerEnter = (name, event) => {
+  const handleMarkerEnter = useCallback((name, event) => {
     const rect = event.currentTarget.getBoundingClientRect();
     setTooltip({
       show: true,
@@ -115,17 +123,59 @@ const WorldMap = () => {
       x: rect.left + rect.width / 2,
       y: rect.top - 10,
     });
-  };
+  }, []);
 
   //hide tooltip while hover over marker
-  const handleMarkerLeave = () => {
+  const handleMarkerLeave = useCallback(() => {
     setTooltip({ show: false, name: "", x: 0, y: 0 });
-  };
+  }, []);
 
-  const handleWheel = (event) => {
-    if (!event.ctrlKey && !event.metaKey) {
+  // Zoom control functions
+  const handleZoomIn = useCallback(() => {
+    setPosition(prev => ({
+      ...prev,
+      zoom: Math.min(prev.zoom + zoomStep, maxZoom)
+    }));
+  }, [zoomStep, maxZoom]);
+
+  const handleZoomOut = useCallback(() => {
+    setPosition(prev => ({
+      ...prev,
+      zoom: Math.max(prev.zoom - zoomStep, minZoom)
+    }));
+  }, [zoomStep, minZoom]);
+
+  const handleResetZoom = useCallback(() => {
+    setPosition({
+      coordinates: [0, 10],
+      zoom: 1
+    });
+  }, []);
+
+  // Handle zoom move end with bounds checking
+  const handleMoveEnd = useCallback((position) => {
+    setPosition(prevPosition => ({
+      coordinates: position.coordinates,
+      zoom: Math.min(Math.max(position.zoom, minZoom), maxZoom)
+    }));
+  }, [minZoom, maxZoom]);
+
+  // Handle map move start (for dragging)
+  const handleMoveStart = useCallback(() => {
+    // Optional: Add any logic needed when dragging starts
+    setIsDragging(true);
+  }, []);
+
+  // Calculate marker size based on zoom level
+  const getMarkerSize = useCallback((baseSize = 10) => {
+    const scaleFactor = Math.max(0.6, Math.min(1.4, 1 / Math.pow(position.zoom, 0.3)));
+    return baseSize * scaleFactor;
+  }, [position.zoom]);
+
+  const handleWheel = useCallback((event) => {
+    // Only prevent wheel events, don't interfere with mouse drag events
+    if (event.type === 'wheel' && !event.ctrlKey && !event.metaKey) {
       event.preventDefault();
-      event.stopPropagation();
       setShowZoomWarning(true);
 
       if (warningTimer) {
@@ -137,19 +187,21 @@ const WorldMap = () => {
       }, 2000);
 
       setWarningTimer(timer);
-      return false;
     }
-  };
+  }, [warningTimer]);
 
-  const markers = selectPoint.map((point) => {
-    const [lat, lng] = point.location
-      .split(",")
-      .map((coord) => parseFloat(coord.trim()));
-    return {
-      name: point.name,
-      coordinates: [lng, lat],
-    };
-  });
+  // Memoize markers to prevent unnecessary recalculations
+  const markers = useMemo(() => 
+    selectPoint.map((point) => {
+      const [lat, lng] = point.location
+        .split(",")
+        .map((coord) => parseFloat(coord.trim()));
+      return {
+        name: point.name,
+        coordinates: [lng, lat],
+      };
+    }), []
+  );
 
   return (
     <>
@@ -158,6 +210,51 @@ const WorldMap = () => {
         ref={mapContainerRef}
         onWheel={handleWheel}
       >
+        {/* Zoom Controls */}
+        <div className="absolute top-4 right-4 z-40 flex flex-col space-y-2">
+          <button
+            onClick={handleZoomIn}
+            disabled={position.zoom >= maxZoom}
+            className="bg-white hover:bg-gray-50 disabled:bg-gray-200 disabled:cursor-not-allowed shadow-lg border border-gray-300 rounded-lg p-3 transition-all duration-200 hover:shadow-xl active:scale-95"
+            title="Zoom In"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="M21 21l-4.35-4.35"/>
+              <line x1="11" y1="8" x2="11" y2="14"/>
+              <line x1="8" y1="11" x2="14" y2="11"/>
+            </svg>
+          </button>
+          <button
+            onClick={handleZoomOut}
+            disabled={position.zoom <= minZoom}
+            className="bg-white hover:bg-gray-50 disabled:bg-gray-200 disabled:cursor-not-allowed shadow-lg border border-gray-300 rounded-lg p-3 transition-all duration-200 hover:shadow-xl active:scale-95"
+            title="Zoom Out"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="M21 21l-4.35-4.35"/>
+              <line x1="8" y1="11" x2="14" y2="11"/>
+            </svg>
+          </button>
+          <button
+            onClick={handleResetZoom}
+            className="bg-white hover:bg-gray-50 shadow-lg border border-gray-300 rounded-lg p-3 transition-all duration-200 hover:shadow-xl active:scale-95"
+            title="Reset Zoom"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="M1 4v6h6"/>
+              <path d="M23 20v-6h-6"/>
+              <path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/>
+            </svg>
+          </button>
+          
+          {/* Zoom Level Indicator */}
+          <div className="bg-white shadow-lg border border-gray-300 rounded-lg px-3 py-2 text-xs font-medium text-gray-700">
+            {Math.round(position.zoom * 100)}%
+          </div>
+        </div>
+
         {/* Warning message*/}
         {showZoomWarning && (
           <div className="absolute -top-1/12 inset-0 flex items-center justify-center pointer-events-none z-50">
@@ -176,14 +273,23 @@ const WorldMap = () => {
           }}
           width={900}
           height={400}
-          className="aspect-video"
+          className="aspect-video cursor-grab active:cursor-grabbing"
+          style={{
+            touchAction: 'none'
+          }}
         >
           <ZoomableGroup
-            zoom={1}
+            zoom={position.zoom}
             center={position.coordinates}
-            onMoveEnd={()=>{}}
+            onMoveStart={handleMoveStart}
+            onMoveEnd={handleMoveEnd}
             filterZoomEvent={(evt) => {
-              return evt.ctrlKey || evt.metaKey;
+              // Only filter wheel events for zoom, allow all other events (including drag)
+              if (evt.type === 'wheel') {
+                return evt.ctrlKey || evt.metaKey;
+              }
+              // Allow all non-wheel events (mouse drag, touch, etc.)
+              return true;
             }}
           >
             <Geographies geography={geoUrl}>
@@ -210,10 +316,12 @@ const WorldMap = () => {
                         default: {
                           fill: isSelected ? "#3F4083" : "#e1e1e1",
                           outline: "none",
+                          transition: "all 0.2s ease-in-out",
                         },
                         hover: {
-                          fill: isSelected ? "#3F4083" : "#e1e1e1",
+                          fill: isSelected ? "#4F50A5" : "#d1d1d1",
                           outline: "none",
+                          cursor: "default",
                         },
                         pressed: {
                           fill: isSelected ? "#3F4083" : "#e1e1e1",
@@ -228,30 +336,41 @@ const WorldMap = () => {
             
             {/* Map markers Starts */}
 
-            {markers.map((marker, index) => (
-              <Marker key={index} coordinates={marker.coordinates}>
-                <g
-                  onMouseEnter={(e) => handleMarkerEnter(marker.name, e)}
-                  onMouseLeave={handleMarkerLeave}
-                  className="cursor-pointer hover:scale-135 !transition-hover !duration-200"
-                >
-                  <svg
-                    width="10"
-                    height="15"
-                    viewBox="0 0 35 44"
-                    x="-5"
-                    y="-12"
+            {markers.map((marker, index) => {
+              const markerSize = getMarkerSize();
+              const markerHeight = markerSize * 1.5;
+              const offset = markerSize / 2;
+              
+              return (
+                <Marker key={index} coordinates={marker.coordinates}>
+                  <g
+                    onMouseEnter={(e) => handleMarkerEnter(marker.name, e)}
+                    onMouseLeave={handleMarkerLeave}
+                    className="cursor-pointer transition-all duration-200"
+                    style={{
+                      transformOrigin: 'center',
+                      transition: 'all 0.2s ease-out'
+                    }}
                   >
-                    <path
-                      d="M17.5 0C27.165 2.73813e-07 35 7.83502 35 17.5C34.9998 30.9797 17.5 43.9863 17.5 43.9863C17.5 43.9863 0.000172748 31.2161 0 17.5C0 7.83502 7.83502 0 17.5 0ZM17.5 11.8242C14.3654 11.8242 11.8242 14.3654 11.8242 17.5C11.8243 20.6345 14.3655 23.1758 17.5 23.1758C20.6345 23.1758 23.1757 20.6345 23.1758 17.5C23.1758 14.3654 20.6346 11.8242 17.5 11.8242Z"
-                      fill="#3b82f6"
-                      stroke="#ffffff"
-                      strokeWidth="1"
-                    />
-                  </svg>
-                </g>
-              </Marker>
-            ))}
+                    <svg
+                      width={markerSize}
+                      height={markerHeight}
+                      viewBox="0 0 35 44"
+                      x={-offset}
+                      y={-markerHeight + offset}
+                      className="hover:scale-110 transition-transform duration-200"
+                    >
+                      <path
+                        d="M17.5 0C27.165 2.73813e-07 35 7.83502 35 17.5C34.9998 30.9797 17.5 43.9863 17.5 43.9863C17.5 43.9863 0.000172748 31.2161 0 17.5C0 7.83502 7.83502 0 17.5 0ZM17.5 11.8242C14.3654 11.8242 11.8242 14.3654 11.8242 17.5C11.8243 20.6345 14.3655 23.1758 17.5 23.1758C20.6345 23.1758 23.1757 20.6345 23.1758 17.5C23.1758 14.3654 20.6346 11.8242 17.5 11.8242Z"
+                        fill="#3b82f6"
+                        stroke="#ffffff"
+                        strokeWidth="1"
+                      />
+                    </svg>
+                  </g>
+                </Marker>
+              );
+            })}
             {/* Map markers Ends */}
           </ZoomableGroup>
         </ComposableMap>
