@@ -19,6 +19,7 @@ const SubsidiariesSlider = ({page}) => {
     const updateSlidesToShow = () => {
       const width = window.innerWidth;
       if (width < 480) setSlidesToShow(2);
+      if (width < 640) setSlidesToShow(2);
       else if (width < 885) setSlidesToShow(3);
       else if (width < 1024) setSlidesToShow(3);
       else if (width < 1280) setSlidesToShow(4);
@@ -37,7 +38,7 @@ const SubsidiariesSlider = ({page}) => {
   //Next Arrow Custom
   const NextArrow = ({ onClick }) => (
     <button
-      className="absolute top-1/4 -right-2.5 transform -translate-y-1/4 primary-bg-color shadow-lg p-2 rounded-sm hover:cursor-pointerz-10"
+      className="absolute top-1/4 -right-2.5 transform -translate-y-1/4 primary-bg-color shadow-lg p-2 rounded-sm hover:cursor-pointer z-10"
       onClick={onClick}
     >
       <HiOutlineChevronRight className="w-5 h-5 text-white hover:cursor-pointer" />
@@ -47,7 +48,7 @@ const SubsidiariesSlider = ({page}) => {
   //Prev Arrow Custom
   const PrevArrow = ({ onClick }) => (
     <button
-      className="absolute top-1/4 -left-2.5 transform -translate-y-1/4 primary-bg-color shadow-lg p-2 rounded-sm hover:cursor-pointer z-10"
+      className="absolute top-[24%] -left-2.5 transform -translate-y-1/4 primary-bg-color shadow-lg p-2 rounded-sm hover:cursor-pointer z-10"
       onClick={onClick}
 
     >

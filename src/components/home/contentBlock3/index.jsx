@@ -35,7 +35,7 @@ const ContentBlock3 = () => {
         </div>
         {/* Image Side End */}
 
-        {/* Content Side End */}
+        {/* Content Side Starts */}
 
         <div className="text-white lg:pl-15 md:px-15 max-sm:px-3 py-[6.25rem]">
           <h5 className="font-medium text-xl pb-2">Why INFIKOR</h5>

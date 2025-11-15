@@ -6,7 +6,7 @@ import integrityIcon from "../../../../public/img/aboutus/integrity-icon.svg";
 import collaborationIcon from "../../../../public/img/aboutus/handshake-icon.svg";
 import growthIcon from "../../../../public/img/aboutus/growth-icon.svg";
 
-const VisionNMisssion = () => {
+const VisionNMission = () => {
   const ourValues = [
     {
       title: "Strategic Focus",
@@ -94,4 +94,4 @@ const VisionNMisssion = () => {
   );
 };
 
-export default VisionNMisssion;
+export default VisionNMission;

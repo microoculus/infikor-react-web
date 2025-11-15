@@ -91,7 +91,7 @@ const SubsidiariesCard = ({ data, page }) => {
           {page == "home" && items?.contactDetails?.web != "" && (
             <Link
               href={items?.contactDetails?.web}
-              className="text-sm text-center primary-text-color hover:text-black transition-colors duration-500"
+              className="text-sm text-center wrap-break-word primary-text-color hover:text-black transition-colors duration-500"
             >
               {items?.contactDetails?.web}
             </Link>

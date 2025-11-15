@@ -1,4 +1,5 @@
 import BlogViewPage from "@/components/blogs/blogView/index";
+import BlogViewPageSkelton from "@/components/Skeltons/blogs/blogView";
 import { blogContent } from "@/data/siteData";
 
 const index = ({ param }) => {
@@ -6,7 +7,8 @@ const index = ({ param }) => {
 
   return (
     <>
-      <BlogViewPage data={viewData} />
+      {/* <BlogViewPage data={viewData} /> */}
+      <BlogViewPageSkelton/>
     </>
   );
 };

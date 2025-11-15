@@ -3,6 +3,7 @@ import React from "react";
 const ContactForm = () => {
   return (
     <form action="#" className="pt-3 space-y-3 lg:w-100">
+      {/* Name field */}
       <div>
         <label
           htmlFor="name"
@@ -18,6 +19,7 @@ const ContactForm = () => {
           required
         />
       </div>
+      {/* Email field */}
       <div>
         <label
           htmlFor="email"
@@ -33,6 +35,7 @@ const ContactForm = () => {
           required
         />
       </div>
+      {/* Phone field */}
       <div>
         <label
           htmlFor="phone"
@@ -48,7 +51,8 @@ const ContactForm = () => {
           required
         />
       </div>
-      <div className="">
+      {/* Message field */}
+      <div>
         <label
           htmlFor="message"
           className="block mb-2 text-sm font-medium hover:cursor-pointer"

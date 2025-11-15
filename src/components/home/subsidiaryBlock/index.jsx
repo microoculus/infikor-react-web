@@ -3,7 +3,7 @@ import React from 'react'
 
 const HomeSubsidiaryBlock = () => {
   return (
-    <section className='my-[6.25rem] max-md:my-[3rem] px-25 max-md:px-15 max-sm:px-4'>
+    <section className='my-[6.25rem] max-md:my-[3rem] px-25 max-lg:px-19 max-md:px-15 max-sm:px-4'>
         <div className='grid grid-cols-2 max-md:grid-cols-1 md:space-x-7'>
             <div>
             <h5 className="pb-2.5 text-xl font-medium" >Subsidiaries</h5>

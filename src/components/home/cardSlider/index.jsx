@@ -44,7 +44,7 @@ const NextArrow = ({ onClick }) => (
 
 const PrevArrow = ({ onClick }) => (
   <button
-    className="absolute top-1/2 -left-2.5 transform -translate-y-1/2 primary-bg-color shadow-lg p-2 rounded-sm hover:cursor-pointer z-10"
+    className="absolute top-[47.4%] -left-2.5 transform -translate-y-1/2 primary-bg-color shadow-lg p-2 rounded-sm hover:cursor-pointer z-10"
     onClick={onClick}
 
   >
