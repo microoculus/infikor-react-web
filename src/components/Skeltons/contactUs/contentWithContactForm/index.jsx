@@ -8,56 +8,56 @@ const ContentWithContactFormSkeleton = () => {
       {/* Left Grid cols Starts */}
       <div className="col-span-1 max-md:pb-3 w-full">
         {/* Small heading skeleton */}
-        <div className="mb-3 h-7 w-50 bg-gray-300 dark:bg-gray-600 rounded animate-pulse"></div>
+        <div className="mb-3 h-7 w-50 skelton-bg-color rounded animate-pulse"></div>
         
         {/* Main heading skeleton */}
         <div className="space-y-3 animate-pulse">
-          <div className="h-10 w-9/11 bg-gray-300 dark:bg-gray-600 rounded"></div>
-          <div className="h-10 w-9/12 bg-gray-300 dark:bg-gray-600 rounded"></div>
-          <div className="h-10 w-5/12 bg-gray-300 dark:bg-gray-600 rounded"></div>
+          <div className="h-10 w-9/11 skelton-bg-color rounded"></div>
+          <div className="h-10 w-9/12 skelton-bg-color rounded"></div>
+          <div className="h-10 w-5/12 skelton-bg-color rounded"></div>
         
         </div>
         
         {/* Paragraph skeleton */}
         <div className="pt-6 space-y-2 animate-pulse">
-          <div className="h-4 w-10/12 bg-gray-300 dark:bg-gray-600 rounded"></div>
-          <div className="h-4 w-8/12 bg-gray-300 dark:bg-gray-600 rounded"></div>
-          <div className="h-4 w-4/12 bg-gray-300 dark:bg-gray-600 rounded"></div>
+          <div className="h-4 w-10/12 skelton-bg-color rounded"></div>
+          <div className="h-4 w-8/12 skelton-bg-color rounded"></div>
+          <div className="h-4 w-4/12 skelton-bg-color rounded"></div>
         </div>
         
         {/* Icons with contact Details Section Starts */}
         <div className="pt-6 animate-pulse">
           {/* Location Block Skeleton */}
           <div className="flex gap-4 py-3">
-            <div className="w-12 h-12 bg-gray-300 dark:bg-gray-600 rounded-[50%] flex-shrink-0"></div>
+            <div className="w-12 h-12 skelton-bg-color rounded-[50%] flex-shrink-0"></div>
             <div className="flex-1">
-              <div className="h-5 w-32 bg-gray-300 dark:bg-gray-600 rounded mb-2"></div>
+              <div className="h-5 w-32 skelton-bg-color rounded mb-2"></div>
               <div className="space-y-2">
-                <div className="h-3 w-9/12 bg-gray-300 dark:bg-gray-600 rounded-lg"></div>
-                <div className="h-3 w-5/12 bg-gray-300 dark:bg-gray-600 rounded-lg"></div>
+                <div className="h-3 w-9/12 skelton-bg-color rounded-lg"></div>
+                <div className="h-3 w-5/12 skelton-bg-color rounded-lg"></div>
               </div>
             </div>
           </div>
           
           {/* Phone Block Skeleton */}
           <div className="flex gap-4 py-3">
-            <div className="w-12 h-12 bg-gray-300 dark:bg-gray-600 rounded-[50%] flex-shrink-0"></div>
+            <div className="w-12 h-12 skelton-bg-color rounded-[50%] flex-shrink-0"></div>
             <div className="flex-1">
-              <div className="h-5 w-32 bg-gray-300 dark:bg-gray-600 rounded mb-2"></div>
+              <div className="h-5 w-32 skelton-bg-color rounded mb-2"></div>
               <div className="space-y-2">
-                <div className="h-3 w-9/12 bg-gray-300 dark:bg-gray-600 rounded-lg"></div>
-                <div className="h-3 w-5/12 bg-gray-300 dark:bg-gray-600 rounded-lg"></div>
+                <div className="h-3 w-9/12 skelton-bg-color rounded-lg"></div>
+                <div className="h-3 w-5/12 skelton-bg-color rounded-lg"></div>
               </div>
             </div>
           </div>
           
           {/* Mail Block Skeleton */}
           <div className="flex gap-4 py-3">
-            <div className="w-12 h-12 bg-gray-300 dark:bg-gray-600 rounded-[50%] flex-shrink-0"></div>
+            <div className="w-12 h-12 skelton-bg-color rounded-[50%] flex-shrink-0"></div>
             <div className="flex-1">
-              <div className="h-5 w-32 bg-gray-300 dark:bg-gray-600 rounded mb-2"></div>
+              <div className="h-5 w-32 skelton-bg-color rounded mb-2"></div>
               <div className="space-y-2">
-                <div className="h-3 w-4/12 bg-gray-300 dark:bg-gray-600 rounded-lg"></div>
+                <div className="h-3 w-4/12 skelton-bg-color rounded-lg"></div>
               </div>
             </div>
           </div>
@@ -68,7 +68,7 @@ const ContentWithContactFormSkeleton = () => {
 
       {/* Right Grid cols Starts Contact Form Skeleton */}
       <div className="col-span-1 max-lg:py-3 lg:justify-self-end lg:w-100 max-lg:w-full animate-pulse">
-        <div className="max-lg:mt-5 pb-2.5 h-7 w-48 bg-gray-300 dark:bg-gray-600 rounded"></div>
+        <div className="max-lg:mt-5 pb-2.5 h-7 w-48 skelton-bg-color rounded"></div>
          <ContactFormSkelton/>
       </div>
       {/* Right Grid cols Ends Contact Form Skeleton */}

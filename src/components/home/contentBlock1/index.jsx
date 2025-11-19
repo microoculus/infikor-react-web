@@ -10,7 +10,7 @@ const ContentBlock1 = () => {
   const content = [
     {
       name: "Products",
-      count: "125",
+      count: 125,
       icon: productIcon,
     },
     {
@@ -25,7 +25,7 @@ const ContentBlock1 = () => {
     },
     {
       name: "Marketing Authorizations",
-      count: "50",
+      count: 50,
       icon: authorizationIcon,
     },
   ];
@@ -33,23 +33,31 @@ const ContentBlock1 = () => {
    const [counts, setCounts] = useState(content.map(() => 0));
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      // console.log(counts,'ffffffffff')
-      setCounts((prevCounts) =>
-        prevCounts.map((current, index) => {
-          const target = content[index].count;
-          // console.log(target,'current')
-          if (current < target) {
-            return current + 1;
-          }
-          return current;
-        })
-      );
-      console.log('still running')
-    }, 100);
+    const targetCounts = content.map((data) => data.count);
+    
+    const counterInterval = setInterval(() => {
+      setCounts((prevCounts) => {
+        // Check if all counts have reached their target
+        const allReached = prevCounts.every((count, index) => count >= targetCounts[index]);
+        
+        if (allReached) {
+          clearInterval(counterInterval);
+          return prevCounts;
+        }
 
-    return () => clearInterval(interval);
+        // Increment each count
+        return prevCounts.map((currentVal, index) => {
+          if (currentVal < targetCounts[index]) {
+            return currentVal + 1;
+          }
+          return currentVal;
+        });
+      });
+    }, 80);
+
+    return () => clearInterval(counterInterval);
   }, []);
+
 
   return (
     <div className="w-full h-fit py-6.5 primary-bg-color mb-5">
@@ -59,7 +67,7 @@ const ContentBlock1 = () => {
             <div className="flex align-middle max-md:py-5" key={index}>
               <Image src={data.icon} alt={data.name} className="me-4 -ms-1 w-[2.63rem]"></Image>
               <div>
-                <h2 className="text-white text-[2.625rem] max-md:text-[2.5rem] leading-13 secondary-font font-medium">{counts[index] + '+'}
+                <h2 className="text-white text-[2.625rem] max-md:text-[2.5rem] leading-13 secondary-font font-medium">{counts[index]}+
                 </h2>
                 <p className="text-gray-300 text-[0.9rem]">{data.name}</p>
               </div>

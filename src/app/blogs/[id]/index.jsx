@@ -7,7 +7,7 @@ const index = ({ param }) => {
 
   return (
     <>
-      {/* <BlogViewPage data={viewData} /> */}
+      <BlogViewPage data={viewData} />
       <BlogViewPageSkelton/>
     </>
   );

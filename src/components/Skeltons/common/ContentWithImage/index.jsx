@@ -44,7 +44,7 @@ const ContentWithImageBlockSkelton = ({ page }) => {
 
       {/* Image Column */}
       <div className={`${page=='about'? 'order-1 hidden lg:flex pr-15':'flex justify-center mt-5'} max-md:py-3 w-full`}>
-        <div className="bg-gray-300 dark:bg-gray-600 w-full max-w-[95%] max-md:max-w-full aspect-[4/3] rounded-xl flex items-center justify-center">
+        <div className="skelton-bg-color w-full max-w-[95%] max-md:max-w-full aspect-[4/3] rounded-xl flex items-center justify-center">
           <svg 
             xmlns="http://www.w3.org/2000/svg" 
             fill="none" 

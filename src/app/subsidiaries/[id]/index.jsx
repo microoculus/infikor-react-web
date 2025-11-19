@@ -9,18 +9,18 @@ const index = ({ param }) => {
   return (
     <>
       {/* Banner Starts */}
-      {/* <CommonBanner
+      <CommonBanner
         bannerImg={BannerImg}
         isSubsidiariesViewsPage={true}
         companylogo={subsidiariesData.find(
           (item) => item.id == Number(param.id)
         )}
-      /> */}
+      />
       <CommonBannerSkelton isSubsidiariesViewsPage={true}/>
       {/* Banner Ends */}
-      {/* <SubsidiariesViewPage
+      <SubsidiariesViewPage
         data={subsidiariesData.find((item) => item.id == Number(param.id))}
-      /> */}
+      />
       <SubsidiariesViewPageSkelton/>
     </>
   );

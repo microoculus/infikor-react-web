@@ -12,13 +12,13 @@ import LeaderShipBlockSkeleton from "@/components/Skeltons/AboutUs/leadership";
 const index = () => {
   return (
     <>
-      {/* <CommonBanner bannerImg={BannerImg} bannerTitle="About Us" /> */}
+      <CommonBanner bannerImg={BannerImg} bannerTitle="About Us" />
       <CommonBannerSkelton isSubsidiariesViewsPage={false}/>
-      {/* <ContentWithImageBlock data={WhoWeAreContent} page={"about"} /> */}
+      <ContentWithImageBlock data={WhoWeAreContent} page={"about"} />
       <ContentWithImageBlockSkelton page={'about'}/>
-      {/* <VisionNMission /> */}
+      <VisionNMission />
       <VisionNMissionSkelton/>
-      {/* <LeaderShipBlock /> */}
+      <LeaderShipBlock />
       <LeaderShipBlockSkeleton/>
     </>
   );

@@ -9,7 +9,7 @@ const CommonBannerSkelton = ({ isSubsidiariesViewsPage }) => {
       <div
         className={`w-full ${
           isSubsidiariesViewsPage ? "h-[27.6rem]" : "h-[13.25rem]" // setting the banner height according to the page
-        } bg-gray-300 dark:bg-gray-600 flex justify-center items-center animate-pulse`}
+        } skelton-bg-color flex justify-center items-center animate-pulse`}
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -30,7 +30,7 @@ const CommonBannerSkelton = ({ isSubsidiariesViewsPage }) => {
 
       {isSubsidiariesViewsPage ? (
         <div className="absolute top-[22%] xl:left-[37%] lg:left-[32%] max-lg:left-[29%] max-md:left-[25%] max-sm:left-[12%] max-[400px]:!left-[1.5%]">
-          <div className="grid grid-cols-1 place-items-center w-95 h-55 max-[400px]:w-94 rounded-lg bg-gray-300 dark:bg-gray-600 animate-pulse mb-3.5">
+          <div className="grid grid-cols-1 place-items-center w-95 h-55 max-[400px]:w-94 rounded-lg skelton-bg-color animate-pulse mb-3.5">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               fill="none"

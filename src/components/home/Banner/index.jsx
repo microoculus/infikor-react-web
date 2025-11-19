@@ -13,7 +13,7 @@ const HomeBanner = () => {
           playsInline
           className="relative w-full h-screen object-cover object-left max-sm:scale-125"
         >
-          <source src="videos/banner-videos.mp4" type="video/mp4" />
+          <source src="/videos/banner-videos.mp4" type="video/mp4" />
           Your browser does not support the video tag.
         </video>
         {/* Banner Video End */}

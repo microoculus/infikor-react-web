@@ -11,6 +11,7 @@ import SubsidiaryCompaniesSliderBlockSkelton from "@/components/Skeltons/common/
 import HomeBannerSkeleton from "@/components/Skeltons/home/Banner";
 import ContentBlock2Skeleton from "@/components/Skeltons/home/contentBlock2";
 import ContentBlock3Skelton from "@/components/Skeltons/home/contentBlock3";
+import MapSkelton from "@/components/Skeltons/home/Map";
 
 const index = () => {
   return (
@@ -27,6 +28,7 @@ const index = () => {
       <HomeSubsidiaryBlock />
       <SubsidiaryCompaniesSliderBlockSkelton page="home"/>
       <HomeMap />
+      <MapSkelton page={'home'}/>
       <LatestUpdateBlock />
     </>
   );

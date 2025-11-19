@@ -7,11 +7,11 @@ const SubsidiaryCompaniesSliderBlockSkelton = ({page='home',isContactPage}) => {
         <div className={`grid ${isContactPage ? 'grid-cols-1':'grid-cols-2'} max-md:grid-cols-1 md:space-x-7 animate-pulse`}>
             <div className='w-10/12 max-md:w-full'>
             {/*Small Heading  */}
-            <div className="mb-4 h-4.5 w-32 bg-gray-300 dark:bg-gray-600 rounded"></div>
+            <div className="mb-4 h-4.5 w-32 skelton-bg-color rounded"></div>
             {/* Main heading */}
             <div className="space-y-2">
-              <div className={`${isContactPage ? 'w-8/12 max-lg:w-full':'w-full'} h-10 max-md:w-11/12 max-sm:w-full bg-gray-300 dark:bg-gray-600 rounded-lg`}></div>
-              <div className={` ${isContactPage ? 'hidden':''} xl:hidden max-md:hidden h-10 w-9/12 max-w-md bg-gray-300 dark:bg-gray-600 rounded-lg`}></div>
+              <div className={`${isContactPage ? 'w-8/12 max-lg:w-full':'w-full'} h-10 max-md:w-11/12 max-sm:w-full skelton-bg-color rounded-lg`}></div>
+              <div className={` ${isContactPage ? 'hidden':''} xl:hidden max-md:hidden h-10 w-9/12 max-w-md skelton-bg-color rounded-lg`}></div>
             </div>
         </div>
         {

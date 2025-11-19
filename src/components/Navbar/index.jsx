@@ -26,7 +26,7 @@ const Navbar = () => {
 
   return (
     <header className="h-16">
-      <nav className="fixed top-0 w-full px-8 md:py-5 max-md:pt-3 max-md:px-3 shadow-sm navbar bg-white z-50">
+      <nav className="fixed top-0 w-full px-8 md:py-5 max-md:pt-3 max-md:px-3 shadow-sm navbar bg-white z-[80]">
         <div className="flex justify-between items-center">
           <Link href={'/'}>
           <Image

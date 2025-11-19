@@ -60,6 +60,11 @@ body{
     display: none !important;
 }
 
+/* Skelton bg color */
+@utility skelton-bg-color{
+    @apply bg-gray-300 dark:bg-gray-600
+}
+
 @media (max-width:767px){
     .bannerText-size{
     font-size: 1.625rem;

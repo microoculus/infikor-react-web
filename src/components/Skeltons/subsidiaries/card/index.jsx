@@ -9,7 +9,7 @@ const SubsidiariesCardSkelton = ({ count, page }) => {
         key={index}
       >
         {/* Card Image Skelton */}
-        <div className="aspect-[16/9] bg-gray-300 dark:bg-gray-600 rounded-lg flex justify-center items-center animate-pulse">
+        <div className="aspect-[16/9] skelton-bg-color rounded-lg flex justify-center items-center animate-pulse">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             fill="none"

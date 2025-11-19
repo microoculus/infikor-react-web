@@ -6,6 +6,7 @@ import RegionalOfficeConatctBlock from "@/components/contactUs/regionalOfficeCon
 import ContentWithContactFormSkeleton from "@/components/Skeltons/contactUs/contentWithContactForm";
 import SubsidiaryCompaniesSliderBlockSkelton from "@/components/Skeltons/common/subsidiaryCompaniesSliderBlock";
 import CommonBannerSkelton from "@/components/Skeltons/common/Banner";
+import MapSkelton from "@/components/Skeltons/home/Map";
 
 const index = () => {
   return (
@@ -17,6 +18,7 @@ const index = () => {
       <RegionalOfficeConatctBlock />
       <SubsidiaryCompaniesSliderBlockSkelton page="contact" isContactPage={true}/>
       <ContactMap />
+      <MapSkelton page={'contact'}/>
     </>
   );
 };

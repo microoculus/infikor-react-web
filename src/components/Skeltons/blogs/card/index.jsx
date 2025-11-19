@@ -6,10 +6,10 @@ const BlogCardSkelton = ({ count }) => {
       {Array.from({ length: count }).map((val, index) => (
         <div 
           key={index} 
-          className="max-w-[25rem] w-full rounded-lg shadow-sm animate-pulse"
+          className="max-w-[25rem] w-full rounded-lg shadow-sm hover:cursor-pointer hover:-translate-y-1.5 transition-all duration-300 animate-pulse"
         >
           {/* Image skeleton */}
-          <div className="w-full aspect-[16/9] bg-gray-300 dark:bg-gray-600 rounded-t-lg flex items-center justify-center overflow-hidden">
+          <div className="w-full aspect-[16/9] skelton-bg-color rounded-t-lg flex items-center justify-center overflow-hidden">
             <svg 
               xmlns="http://www.w3.org/2000/svg" 
               fill="none" 
