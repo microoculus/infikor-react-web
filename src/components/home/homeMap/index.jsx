@@ -153,18 +153,18 @@ const WorldMap = () => {
   }, []);
 
   // Handle zoom move end with bounds checking
-  const handleMoveEnd = useCallback((position) => {
-    setPosition(prevPosition => ({
-      coordinates: position.coordinates,
-      zoom: Math.min(Math.max(position.zoom, minZoom), maxZoom)
-    }));
-  }, [minZoom, maxZoom]);
+  // const handleMoveEnd = useCallback((position) => {
+  //   setPosition(prevPosition => ({
+  //     coordinates: position.coordinates,
+  //     zoom: Math.min(Math.max(position.zoom, minZoom), maxZoom)
+  //   }));
+  // }, [minZoom, maxZoom]);
 
   // Handle map move start (for dragging)
-  const handleMoveStart = useCallback(() => {
-    // Optional: Add any logic needed when dragging starts
-    setIsDragging(true);
-  }, []);
+  // const handleMoveStart = useCallback(() => {
+  //   // Optional: Add any logic needed when dragging starts
+  //   setIsDragging(true);
+  // }, []);
 
   // Calculate marker size based on zoom level
   const getMarkerSize = useCallback((baseSize = 10) => {
@@ -273,7 +273,7 @@ const WorldMap = () => {
           }}
           width={900}
           height={400}
-          className="aspect-video cursor-grab active:cursor-grabbing"
+          className="aspect-video"
           style={{
             touchAction: 'none'
           }}
@@ -281,15 +281,15 @@ const WorldMap = () => {
           <ZoomableGroup
             zoom={position.zoom}
             center={position.coordinates}
-            onMoveStart={handleMoveStart}
-            onMoveEnd={handleMoveEnd}
+            // onMoveStart={handleMoveStart}
+            // onMoveEnd={handleMoveEnd}
             filterZoomEvent={(evt) => {
               // Only filter wheel events for zoom, allow all other events (including drag)
               if (evt.type === 'wheel') {
                 return evt.ctrlKey || evt.metaKey;
               }
               // Allow all non-wheel events (mouse drag, touch, etc.)
-              return true;
+              return false;
             }}
           >
             <Geographies geography={geoUrl}>
@@ -319,7 +319,7 @@ const WorldMap = () => {
                           transition: "all 0.2s ease-in-out",
                         },
                         hover: {
-                          fill: isSelected ? "#4F50A5" : "#d1d1d1",
+                          fill: isSelected ? "#3F4083" : "#e1e1e1",
                           outline: "none",
                           cursor: "default",
                         },

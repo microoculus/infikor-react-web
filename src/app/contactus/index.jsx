@@ -7,18 +7,28 @@ import ContentWithContactFormSkeleton from "@/components/Skeltons/contactUs/cont
 import SubsidiaryCompaniesSliderBlockSkelton from "@/components/Skeltons/common/subsidiaryCompaniesSliderBlock";
 import CommonBannerSkelton from "@/components/Skeltons/common/Banner";
 import MapSkelton from "@/components/Skeltons/home/Map";
+import { Suspense } from "react";
+
 
 const index = () => {
   return (
     <>
+    <Suspense fallback={<CommonBannerSkelton isSubsidiariesViewsPage={false}/>}>
       <CommonBanner bannerImg={BannerImg} bannerTitle="Contact Us" />
-      <CommonBannerSkelton isSubsidiariesViewsPage={false}/>
-      <ContentWithContactForm />
-      <ContentWithContactFormSkeleton/>
-      <RegionalOfficeConatctBlock />
-      <SubsidiaryCompaniesSliderBlockSkelton page="contact" isContactPage={true}/>
-      <ContactMap />
-      <MapSkelton page={'contact'}/>
+    </Suspense>
+      {/* <CommonBannerSkelton isSubsidiariesViewsPage={false}/> */}
+      <Suspense fallback={<ContentWithContactFormSkeleton/>}>
+        <ContentWithContactForm />
+      </Suspense>
+      {/* <ContentWithContactFormSkeleton/> */}
+      <Suspense fallback={<SubsidiaryCompaniesSliderBlockSkelton page="contact" isContactPage={true}/>}>
+        <RegionalOfficeConatctBlock />
+      </Suspense>
+      {/* <SubsidiaryCompaniesSliderBlockSkelton page="contact" isContactPage={true}/> */}
+      <Suspense fallback={<MapSkelton page={'contact'}/>}>
+        <ContactMap />
+      </Suspense>
+      {/* <MapSkelton page={'contact'}/> */}
     </>
   );
 };

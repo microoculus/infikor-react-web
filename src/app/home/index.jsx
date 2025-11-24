@@ -12,23 +12,40 @@ import HomeBannerSkeleton from "@/components/Skeltons/home/Banner";
 import ContentBlock2Skeleton from "@/components/Skeltons/home/contentBlock2";
 import ContentBlock3Skelton from "@/components/Skeltons/home/contentBlock3";
 import MapSkelton from "@/components/Skeltons/home/Map";
+import { Suspense } from "react";
 
 const index = () => {
   return (
     <>
-      <Banner />
-      <HomeBannerSkeleton/>
-      <AboutSection />
-      <ContentWithImageBlockSkelton page={'home'} />
+      <Suspense fallback={<HomeBannerSkeleton />}>
+        <Banner />
+      </Suspense>
+      {/* <HomeBannerSkeleton/> */}
+      <Suspense fallback={<ContentWithImageBlockSkelton page={"home"} />}>
+        <AboutSection />
+      </Suspense>
+      {/* <ContentWithImageBlockSkelton page={'home'} /> */}
+      {/* <Suspense fallback={<ContentWithImageBlockSkelton page={"home"} />}>
+        <AboutSection />
+      </Suspense> */}
       <ContentBlock1 />
-      <ContentBlock2 />
-      <ContentBlock2Skeleton/>
-      <ContentBlock3 />
-      <ContentBlock3Skelton/>
-      <HomeSubsidiaryBlock />
-      <SubsidiaryCompaniesSliderBlockSkelton page="home"/>
-      <HomeMap />
-      <MapSkelton page={'home'}/>
+      <Suspense fallback={<ContentBlock2Skeleton />}>
+        <ContentBlock2 />
+      </Suspense>
+      {/* <ContentBlock2Skeleton/> */}
+      <Suspense fallback={<ContentBlock3Skelton />}>
+        <ContentBlock3 />
+      </Suspense>
+      {/* <ContentBlock3Skelton/> */}
+      <Suspense
+        fallback={<SubsidiaryCompaniesSliderBlockSkelton page="home" />}
+      >
+        <HomeSubsidiaryBlock />
+      </Suspense>
+      {/* <SubsidiaryCompaniesSliderBlockSkelton page="home"/> */}
+      <Suspense fallback={<MapSkelton page={"home"} />}>
+        <HomeMap />
+      </Suspense>
       <LatestUpdateBlock />
     </>
   );

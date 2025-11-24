@@ -8,18 +8,28 @@ import CommonBannerSkelton from "@/components/Skeltons/common/Banner";
 import ContentWithImageBlockSkelton from "@/components/Skeltons/common/ContentWithImage";
 import VisionNMissionSkelton from "@/components/Skeltons/AboutUs/visionMission";
 import LeaderShipBlockSkeleton from "@/components/Skeltons/AboutUs/leadership";
+import { Suspense } from "react";
 
 const index = () => {
   return (
     <>
+    <Suspense fallback={ <CommonBannerSkelton isSubsidiariesViewsPage={false}/>}>
+
       <CommonBanner bannerImg={BannerImg} bannerTitle="About Us" />
-      <CommonBannerSkelton isSubsidiariesViewsPage={false}/>
+    </Suspense>
+      {/* <CommonBannerSkelton isSubsidiariesViewsPage={false}/> */}
+      <Suspense fallback={<ContentWithImageBlockSkelton page={'about'}/>}>
       <ContentWithImageBlock data={WhoWeAreContent} page={"about"} />
-      <ContentWithImageBlockSkelton page={'about'}/>
+    </Suspense>
+      {/* <ContentWithImageBlockSkelton page={'about'}/> */}
+      <Suspense fallback={<VisionNMissionSkelton/>}>
       <VisionNMission />
-      <VisionNMissionSkelton/>
+    </Suspense>
+      {/* <VisionNMissionSkelton/> */}
+    <Suspense fallback={<LeaderShipBlockSkeleton/>}>
       <LeaderShipBlock />
-      <LeaderShipBlockSkeleton/>
+    </Suspense>
+      {/* <LeaderShipBlockSkeleton/> */}
     </>
   );
 };
