@@ -1,0 +1,198 @@
+{
+  "success": true,
+  "message": "Page retrieved successfully.",
+  "data": {
+    "subsidiary": {
+      "id": 1,
+      "name": "INFIKOR",
+      "code": "INFIKOR-0FLEV"
+    },
+    "page": {
+      "id": 4,
+      "title": "Contact Us",
+      "slug": "contact-us",
+      "excerpt": null,
+      "content": "",
+      "description": null,
+      "keywords": null,
+      "page_type": {
+        "id": 3,
+        "name": "Contact",
+        "code": "contact"
+      },
+      "published_at": "2026-11-08T14:03:13+00:00"
+    },
+    "seo": {
+      "language": "en",
+      "requested_language": "en",
+      "translation_fallback": false,
+      "title": "Contact Us",
+      "description": "",
+      "canonical": "https://infikor.com/en/contact-us",
+      "robots": "index, follow",
+      "indexable": true,
+      "image": null,
+      "open_graph": {
+        "title": "Contact Us",
+        "description": "",
+        "image": null,
+        "url": "https://infikor.com/en/contact-us",
+        "type": "website",
+        "site_name": "INFIKOR"
+      },
+      "twitter": {
+        "card": "summary",
+        "title": "Contact Us",
+        "description": "",
+        "image": null
+      },
+      "hreflang": {
+        "en": "https://infikor.com/en/contact-us",
+        "x-default": "https://infikor.com/en/contact-us"
+      },
+      "structured_data": [
+        {
+          "@context": "https://schema.org",
+          "name": "INFIKOR",
+          "url": "https://infikor.com",
+          "email": null,
+          "telephone": null,
+          "@type": "Organization",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": null,
+            "addressLocality": null,
+            "addressRegion": null,
+            "addressCountry": null,
+            "postalCode": null
+          },
+          "sameAs": []
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          "name": "Contact Us",
+          "description": "",
+          "url": "https://infikor.com/en/contact-us",
+          "inLanguage": "en"
+        }
+      ],
+      "verification_token": null,
+      "analytics_id": null
+    },
+    "sections": [
+      {
+        "id": 16,
+        "type": "text",
+        "name": "Text",
+        "order": 0,
+        "content_elements": [
+          {
+            "name": "section_key",
+            "type": "text",
+            "value": "contact_intro",
+            "label": null
+          },
+          {
+            "name": "eyebrow",
+            "type": "text",
+            "value": "Our Focus Areas",
+            "label": null
+          },
+          {
+            "name": "heading",
+            "type": "heading",
+            "value": "Let’s connect and create impact",
+            "label": null
+          },
+          {
+            "name": "description",
+            "type": "textarea",
+            "value": "We welcome conversations with partners, healthcare innovators and industry representatives. Get in touch with the INFIKOR team.",
+            "label": null
+          }
+        ]
+      },
+      {
+        "id": 17,
+        "type": "contact-information",
+        "name": "Contact Information",
+        "order": 1,
+        "content_elements": [
+          {
+            "name": "section_key",
+            "type": "text",
+            "value": "contact_information",
+            "label": null
+          },
+          {
+            "name": "heading",
+            "type": "heading",
+            "value": "Contact Information",
+            "label": null
+          },
+          {
+            "name": "office_label",
+            "type": "text",
+            "value": "Head Office",
+            "label": null
+          },
+          {
+            "name": "address",
+            "type": "textarea",
+            "value": "Meydan Grandstand, 6th Floor, Meydan Road, Nad Al Sheba, Dubai, UAE",
+            "label": null
+          },
+          {
+            "name": "phone_label",
+            "type": "text",
+            "value": "Phone",
+            "label": null
+          },
+          {
+            "name": "phone",
+            "type": "text",
+            "value": "+971 48760540",
+            "label": null
+          },
+          {
+            "name": "phone_link",
+            "type": "url",
+            "value": null,
+            "label": null
+          },
+          {
+            "name": "email_label",
+            "type": "text",
+            "value": "Email",
+            "label": null
+          },
+          {
+            "name": "email",
+            "type": "text",
+            "value": "info@infikor.com",
+            "label": null
+          },
+          {
+            "name": "email_link",
+            "type": "url",
+            "value": null,
+            "label": null
+          },
+          {
+            "name": "map",
+            "type": "image",
+            "value": null,
+            "label": null
+          }
+        ]
+      }
+    ]
+  },
+  "meta": {
+    "requested_language": "en",
+    "content_language": "en",
+    "is_fallback": false,
+    "text_direction": "ltr"
+  }
+}

@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+:root {
+  /* Typography Variables with robust fallback stacks */
+  --font-roboto: 'Roboto', -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-dm-serif: 'DM Serif Display', Georgia, Cambria, "Times New Roman", Times, serif;
+
+  /* Brand Palette */
+  --brand-primary: #3F4083;
+  --brand-primary-hover: #313272;
+  --brand-primary-active: #252654;
+  --brand-primary-light: #F2F3FA;
+  --brand-primary-subtle: #E8E9F6;
+
+  /* Neutrals */
+  --neutral-950: #0B0D17;
+  --neutral-900: #141724;
+  --neutral-800: #1E2337;
+  --neutral-700: #334155;
+  --neutral-600: #475569;
+  --neutral-500: #64748B;
+  --neutral-400: #94A3B8;
+  --neutral-300: #CBD5E1;
+  --neutral-200: #E2E8F0;
+  --neutral-100: #F1F5F9;
+  --neutral-50: #F8FAFC;
+  --neutral-white: #FFFFFF;
+
+  /* Semantic UI */
+  --bg-page: #FFFFFF;
+  --bg-surface: #F8FAFC;
+  --bg-surface-alt: #F1F5F9;
+  --bg-dark: #141724;
+  --text-main: #141724;
+  --text-muted: #475569;
+  --text-subtle: #64748B;
+  --border-subtle: #E2E8F0;
+  --border-medium: #CBD5E1;
+
+  /* Compatibility Aliases */
+  --bg-primary: #3F4083;
+  --hover-color: #313272;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem; /* Account for fixed sticky header */
+}
+
+body {
+  overflow-x: hidden;
+  font-family: var(--font-roboto), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: var(--text-main);
+  background-color: var(--bg-page);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Typography Utility Classes */
+.font-display,
+.secondary-font {
+  font-family: var(--font-dm-serif), Georgia, serif;
+}
+
+.font-body {
+  font-family: var(--font-roboto), sans-serif;
+}
+
+.primary-bg-color {
+  background-color: var(--brand-primary);
+}
+
+.primary-text-color {
+  color: var(--brand-primary);
+}
+
+/* Institutional Headings Scale */
+.display-hero {
+  font-family: var(--font-dm-serif), serif;
+  font-size: clamp(2.5rem, 5vw + 1rem, 4.25rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-weight: 500;
+}
+
+.display-title {
+  font-family: var(--font-dm-serif), serif;
+  font-size: clamp(2rem, 3.5vw + 0.5rem, 3rem);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  font-weight: 500;
+}
+
+.section-title {
+  font-family: var(--font-dm-serif), serif;
+  font-size: clamp(1.75rem, 2.5vw + 0.5rem, 2.5rem);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  font-weight: 500;
+}
+
+/* Accessibility & Focus Rings */
+:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 2px;
+}
+
+/* Reduced Motion Compliance */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Slick Carousel overrides for existing components */
+.slick-arrow,
+.slick-dots {
+  display: none !important;
+}

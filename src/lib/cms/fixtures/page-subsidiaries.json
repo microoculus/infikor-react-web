@@ -1,0 +1,181 @@
+{
+  "success": true,
+  "message": "Page retrieved successfully.",
+  "data": {
+    "subsidiary": {
+      "id": 1,
+      "name": "INFIKOR",
+      "code": "INFIKOR-0FLEV"
+    },
+    "page": {
+      "id": 3,
+      "title": "Our Subsidiaries",
+      "slug": "subsidiaries",
+      "excerpt": null,
+      "content": "",
+      "description": null,
+      "keywords": null,
+      "page_type": {
+        "id": 1,
+        "name": "Landing",
+        "code": "landing"
+      },
+      "published_at": "2026-11-08T14:03:16+00:00"
+    },
+    "seo": {
+      "language": "en",
+      "requested_language": "en",
+      "translation_fallback": false,
+      "title": "Our Subsidiaries",
+      "description": "",
+      "canonical": "https://infikor.com/en/subsidiaries",
+      "robots": "index, follow",
+      "indexable": true,
+      "image": null,
+      "open_graph": {
+        "title": "Our Subsidiaries",
+        "description": "",
+        "image": null,
+        "url": "https://infikor.com/en/subsidiaries",
+        "type": "website",
+        "site_name": "INFIKOR"
+      },
+      "twitter": {
+        "card": "summary",
+        "title": "Our Subsidiaries",
+        "description": "",
+        "image": null
+      },
+      "hreflang": {
+        "en": "https://infikor.com/en/subsidiaries",
+        "x-default": "https://infikor.com/en/subsidiaries"
+      },
+      "structured_data": [
+        {
+          "@context": "https://schema.org",
+          "name": "INFIKOR",
+          "url": "https://infikor.com",
+          "email": null,
+          "telephone": null,
+          "@type": "Organization",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": null,
+            "addressLocality": null,
+            "addressRegion": null,
+            "addressCountry": null,
+            "postalCode": null
+          },
+          "sameAs": []
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          "name": "Our Subsidiaries",
+          "description": "",
+          "url": "https://infikor.com/en/subsidiaries",
+          "inLanguage": "en"
+        }
+      ],
+      "verification_token": null,
+      "analytics_id": null
+    },
+    "sections": [
+      {
+        "id": 14,
+        "type": "text",
+        "name": "Text",
+        "order": 0,
+        "content_elements": [
+          {
+            "name": "section_key",
+            "type": "text",
+            "value": "subsidiaries_intro",
+            "label": null
+          },
+          {
+            "name": "heading",
+            "type": "heading",
+            "value": "Our Subsidiaries",
+            "label": null
+          },
+          {
+            "name": "description",
+            "type": "textarea",
+            "value": "INFIKOR brings together healthcare and pharmaceutical businesses working across multiple markets. Explore the group companies and their areas of activity.",
+            "label": null
+          }
+        ]
+      },
+      {
+        "id": 15,
+        "type": "subsidiaries",
+        "name": "Subsidiaries",
+        "order": 1,
+        "content_elements": [
+          {
+            "name": "section_key",
+            "type": "text",
+            "value": "subsidiary_directory",
+            "label": null
+          },
+          {
+            "name": "heading",
+            "type": "heading",
+            "value": "Companies across our network",
+            "label": null
+          },
+          {
+            "name": "source",
+            "type": "json",
+            "value": {
+              "route": "api.subsidiaries.index",
+              "path": "/api/subsidiaries?per_page=15",
+              "authentication": "legacy_hmac",
+              "exclude_subsidiary_id": 1,
+              "fields": [
+                "id",
+                "name",
+                "slug",
+                "domain",
+                "logo_url"
+              ],
+              "detail_url_pattern": "https://infikor.com/{slug}.html",
+              "read_more_label": "Read more"
+            },
+            "label": null
+          },
+          {
+            "name": "display_fields",
+            "type": "repeater",
+            "value": [
+              {
+                "field": "logo_url",
+                "label": "Company logo"
+              },
+              {
+                "field": "name",
+                "label": "Company name"
+              },
+              {
+                "field": "domain",
+                "label": "Company website"
+              },
+              {
+                "field": "detail_url_pattern",
+                "label": "Read more"
+              }
+            ],
+            "label": null
+          }
+        ]
+      }
+    ]
+  },
+  "meta": {
+    "requested_language": "en",
+    "content_language": "en",
+    "is_fallback": false,
+    "text_direction": "ltr"
+  }
+}

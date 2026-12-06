@@ -1,0 +1,294 @@
+{
+  "success": true,
+  "message": "Page retrieved successfully.",
+  "data": {
+    "subsidiary": {
+      "id": 1,
+      "name": "INFIKOR",
+      "code": "INFIKOR-0FLEV"
+    },
+    "page": {
+      "id": 2,
+      "title": "About Us",
+      "slug": "about-us",
+      "excerpt": null,
+      "content": "",
+      "description": null,
+      "keywords": null,
+      "page_type": {
+        "id": 4,
+        "name": "About",
+        "code": "about"
+      },
+      "published_at": "2026-11-08T14:03:19+00:00"
+    },
+    "seo": {
+      "language": "en",
+      "requested_language": "en",
+      "translation_fallback": false,
+      "title": "About Us",
+      "description": "",
+      "canonical": "https://infikor.com/en/about-us",
+      "robots": "index, follow",
+      "indexable": true,
+      "image": null,
+      "open_graph": {
+        "title": "About Us",
+        "description": "",
+        "image": null,
+        "url": "https://infikor.com/en/about-us",
+        "type": "website",
+        "site_name": "INFIKOR"
+      },
+      "twitter": {
+        "card": "summary",
+        "title": "About Us",
+        "description": "",
+        "image": null
+      },
+      "hreflang": {
+        "en": "https://infikor.com/en/about-us",
+        "x-default": "https://infikor.com/en/about-us"
+      },
+      "structured_data": [
+        {
+          "@context": "https://schema.org",
+          "name": "INFIKOR",
+          "url": "https://infikor.com",
+          "email": null,
+          "telephone": null,
+          "@type": "Organization",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": null,
+            "addressLocality": null,
+            "addressRegion": null,
+            "addressCountry": null,
+            "postalCode": null
+          },
+          "sameAs": []
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          "name": "About Us",
+          "description": "",
+          "url": "https://infikor.com/en/about-us",
+          "inLanguage": "en"
+        }
+      ],
+      "verification_token": null,
+      "analytics_id": null
+    },
+    "sections": [
+      {
+        "id": 10,
+        "type": "about-us",
+        "name": "About Us",
+        "order": 0,
+        "content_elements": [
+          {
+            "name": "section_key",
+            "type": "text",
+            "value": "about_intro",
+            "label": null
+          },
+          {
+            "name": "eyebrow",
+            "type": "text",
+            "value": "Who We Are",
+            "label": null
+          },
+          {
+            "name": "heading",
+            "type": "heading",
+            "value": "A strategic partner in healthcare investment TVM",
+            "label": null
+          },
+          {
+            "name": "description",
+            "type": "textarea",
+            "value": "INFIKOR Holdings is the parent group for pharmaceutical and healthcare businesses operating across India, the GCC, Eastern Europe, Central Asia, Southeast Asia and French-speaking Africa. It provides investment, strategic direction and operational support to its portfolio companies.",
+            "label": null
+          },
+          {
+            "name": "supporting_description",
+            "type": "textarea",
+            "value": "The group works to connect its companies, encourage innovation and strengthen their ability to expand access to healthcare solutions.",
+            "label": null
+          },
+          {
+            "name": "image",
+            "type": "image",
+            "value": {
+              "id": 2,
+              "name": "img-1",
+              "file_name": "2f65019d-094d-4482-9b80-5f078c44946d.jpg",
+              "mime_type": "image/jpeg",
+              "url": "http://cms.infikor.com/storage/media/2/2f65019d-094d-4482-9b80-5f078c44946d.jpg"
+            },
+            "label": null
+          },
+          {
+            "name": "button_label",
+            "type": "text",
+            "value": "Explore our companies",
+            "label": null
+          },
+          {
+            "name": "button_url",
+            "type": "url",
+            "value": "https://infikor.com/subsidiaries.html",
+            "label": null
+          }
+        ]
+      },
+      {
+        "id": 11,
+        "type": "text",
+        "name": "Text",
+        "order": 1,
+        "content_elements": [
+          {
+            "name": "section_key",
+            "type": "text",
+            "value": "mission_vision",
+            "label": null
+          },
+          {
+            "name": "heading",
+            "type": "heading",
+            "value": "Vision for tomorrow, mission for today",
+            "label": null
+          },
+          {
+            "name": "mission_heading",
+            "type": "text",
+            "value": "Our Mission",
+            "label": null
+          },
+          {
+            "name": "mission",
+            "type": "textarea",
+            "value": "Invest in and support pharmaceutical and healthcare businesses, helping them build innovative capabilities, operate effectively and contribute across global markets.",
+            "label": null
+          },
+          {
+            "name": "vision_heading",
+            "type": "text",
+            "value": "Our Vision",
+            "label": null
+          },
+          {
+            "name": "vision",
+            "type": "textarea",
+            "value": "Develop a global portfolio of pharmaceutical ventures through disciplined investment, sound governance and long-term strategic growth.",
+            "label": null
+          }
+        ]
+      },
+      {
+        "id": 12,
+        "type": "benefits",
+        "name": "Benefits",
+        "order": 2,
+        "content_elements": [
+          {
+            "name": "section_key",
+            "type": "text",
+            "value": "company_values",
+            "label": null
+          },
+          {
+            "name": "heading",
+            "type": "heading",
+            "value": "Our Values",
+            "label": null
+          },
+          {
+            "name": "items",
+            "type": "repeater",
+            "value": [
+              {
+                "name": "Strategic Focus",
+                "description": "Make intentional choices that support long-term objectives and sustainable development."
+              },
+              {
+                "name": "Operational Simplicity",
+                "description": "Bring clarity and practical support so teams can focus on delivering results."
+              },
+              {
+                "name": "Integrity",
+                "description": "Work with ethics, accountability and transparency across companies and markets."
+              },
+              {
+                "name": "Collaboration",
+                "description": "Encourage shared learning and coordinated direction across the group."
+              },
+              {
+                "name": "Diversity & Growth",
+                "description": "Expand across regions, treatment areas and technologies as healthcare needs evolve."
+              }
+            ],
+            "label": null
+          }
+        ]
+      },
+      {
+        "id": 13,
+        "type": "text",
+        "name": "Text",
+        "order": 3,
+        "content_elements": [
+          {
+            "name": "section_key",
+            "type": "text",
+            "value": "leadership TVM",
+            "label": null
+          },
+          {
+            "name": "eyebrow",
+            "type": "text",
+            "value": "Leadership",
+            "label": null
+          },
+          {
+            "name": "heading",
+            "type": "heading",
+            "value": "Meet Our Leaders",
+            "label": null
+          },
+          {
+            "name": "description",
+            "type": "textarea",
+            "value": "The leadership team brings healthcare industry experience and a shared commitment to progress through innovation and integrity.",
+            "label": null
+          },
+          {
+            "name": "leaders",
+            "type": "repeater",
+            "value": [
+              {
+                "name": "Dr. Jaimon John Soman 11",
+                "role": "Founder & CEO",
+                "image": "http://cms.infikor.com/storage/media/13/30061b84-bc78-4d17-99f5-8ad76a88cb6d.jpg"
+              },
+              {
+                "name": "Aji Chacko Abraham 22",
+                "role": "Chief Operating Officer",
+                "image": "http://cms.infikor.com/storage/media/12/d2f2b50a-4faa-47ec-aa29-cfccfe0c9cb2.jpg"
+              }
+            ],
+            "label": null
+          }
+        ]
+      }
+    ]
+  },
+  "meta": {
+    "requested_language": "en",
+    "content_language": "en",
+    "is_fallback": false,
+    "text_direction": "ltr"
+  }
+}

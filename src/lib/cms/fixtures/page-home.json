@@ -1,0 +1,745 @@
+{
+  "success": true,
+  "message": "Page retrieved successfully.",
+  "data": {
+    "subsidiary": {
+      "id": 1,
+      "name": "INFIKOR",
+      "code": "INFIKOR-0FLEV"
+    },
+    "page": {
+      "id": 1,
+      "title": "INFIKOR Home",
+      "slug": "home",
+      "excerpt": null,
+      "content": "",
+      "description": null,
+      "keywords": null,
+      "page_type": {
+        "id": 1,
+        "name": "Landing",
+        "code": "landing"
+      },
+      "published_at": "2026-11-08T14:03:23+00:00"
+    },
+    "seo": {
+      "language": "en",
+      "requested_language": "en",
+      "translation_fallback": false,
+      "title": "INFIKOR Home",
+      "description": "",
+      "canonical": "https://infikor.com/en/home",
+      "robots": "index, follow",
+      "indexable": true,
+      "image": null,
+      "open_graph": {
+        "title": "INFIKOR Home",
+        "description": "",
+        "image": null,
+        "url": "https://infikor.com/en/home",
+        "type": "website",
+        "site_name": "INFIKOR"
+      },
+      "twitter": {
+        "card": "summary",
+        "title": "INFIKOR Home",
+        "description": "",
+        "image": null
+      },
+      "hreflang": {
+        "en": "https://infikor.com/en/home",
+        "x-default": "https://infikor.com/en/home"
+      },
+      "structured_data": [
+        {
+          "@context": "https://schema.org",
+          "name": "INFIKOR",
+          "url": "https://infikor.com",
+          "email": null,
+          "telephone": null,
+          "@type": "Organization",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": null,
+            "addressLocality": null,
+            "addressRegion": null,
+            "addressCountry": null,
+            "postalCode": null
+          },
+          "sameAs": []
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          "name": "INFIKOR Home",
+          "description": "",
+          "url": "https://infikor.com/en/home",
+          "inLanguage": "en"
+        }
+      ],
+      "verification_token": null,
+      "analytics_id": null
+    },
+    "sections": [
+      {
+        "id": 1,
+        "type": "hero",
+        "name": "Hero",
+        "order": 0,
+        "content_elements": [
+          {
+            "name": "section_key",
+            "type": "text",
+            "value": "hero_about",
+            "label": null
+          },
+          {
+            "name": "heading",
+            "type": "heading",
+            "value": "INFIKOR: investing in healthcare",
+            "label": null
+          },
+          {
+            "name": "subheading",
+            "type": "text",
+            "value": "Healthcare investment and strategic management",
+            "label": null
+          },
+          {
+            "name": "description",
+            "type": "textarea",
+            "value": "Founded in 2022 and based in Dubai, INFIKOR Holdings brings established pharmaceutical businesses together to coordinate strategy, share expertise and support long-term growth.",
+            "label": null
+          },
+          {
+            "name": "button_label",
+            "type": "text",
+            "value": "Read more",
+            "label": null
+          },
+          {
+            "name": "button_url",
+            "type": "url",
+            "value": "https://infikor.com/about-us.html",
+            "label": null
+          },
+          {
+            "name": "image",
+            "type": "image",
+            "value": null,
+            "label": null
+          },
+          {
+            "name": "hero_banner_bg_video",
+            "type": "media",
+            "value": {
+              "id": 1,
+              "name": "iStock-1473746134",
+              "file_name": "59f83e08-79db-4f4c-8bbe-90b5d349fd45.mp4",
+              "mime_type": "video/mp4",
+              "url": "http://cms.infikor.com/storage/media/1/59f83e08-79db-4f4c-8bbe-90b5d349fd45.mp4"
+            },
+            "label": null
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "type": "stats",
+        "name": "Stats",
+        "order": 1,
+        "content_elements": [
+          {
+            "name": "section_key",
+            "type": "text",
+            "value": "company_statistics",
+            "label": null
+          },
+          {
+            "name": "heading",
+            "type": "heading",
+            "value": "INFIKOR in numbers",
+            "label": null
+          },
+          {
+            "name": "items",
+            "type": "repeater",
+            "value": [
+              {
+                "label": "Products",
+                "value": 125,
+                "suffix": "+"
+              },
+              {
+                "label": "Countries",
+                "value": 20,
+                "suffix": ""
+              },
+              {
+                "label": "Companies",
+                "value": 8,
+                "suffix": ""
+              },
+              {
+                "label": "Marketing Authorizations",
+                "value": 50,
+                "suffix": ""
+              }
+            ],
+            "label": null
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "type": "focus-area",
+        "name": "Focus Area",
+        "order": 2,
+        "content_elements": [
+          {
+            "name": "section_key",
+            "type": "text",
+            "value": "focus_areas",
+            "label": null
+          },
+          {
+            "name": "heading",
+            "type": "heading",
+            "value": "Healthcare capabilities",
+            "label": null
+          },
+          {
+            "name": "description",
+            "type": "textarea",
+            "value": "Group companies work across pharmaceutical development, market access, distribution, manufacturing and specialist support.",
+            "label": null
+          },
+          {
+            "name": "items",
+            "type": "repeater",
+            "value": [
+              {
+                "name": "Pharmaceutical sales and marketing",
+                "media_id": null,
+                "media_url": "http://cms.infikor.com/storage/media/8/b7cfc2f4-3d0d-4016-aade-6fae229b3f7e.jpg"
+              },
+              {
+                "name": "Logistics and distribution",
+                "media_id": null,
+                "media_url": "http://cms.infikor.com/storage/media/9/17a2f69d-e22b-40f8-8349-442be52091fd.jpg"
+              },
+              {
+                "name": "In-licensing and out-licensing",
+                "media_id": null,
+                "media_url": "http://cms.infikor.com/storage/media/3/1277e9f2-9901-43e3-a571-b7491b5c2cde.jpg"
+              },
+              {
+                "name": "Generic drug development",
+                "media_id": null,
+                "media_url": "http://cms.infikor.com/storage/media/5/3bed8798-a53b-4bb6-a5ac-21b19e653784.jpg"
+              },
+              {
+                "name": "Sterile manufacturing",
+                "media_id": null,
+                "media_url": "http://cms.infikor.com/storage/media/10/7cb9a729-3a1b-433f-9f97-0724653a98f3.jpg"
+              },
+              {
+                "name": "Medical device distribution and marketing",
+                "media_id": null,
+                "media_url": "http://cms.infikor.com/storage/media/6/74907d1c-9028-48a0-8c48-8eb90886c9c9.jpg"
+              },
+              {
+                "name": "Regulatory affairs and GMP consulting",
+                "media_id": null,
+                "media_url": "http://cms.infikor.com/storage/media/7/5b47bb1b-c644-4ca9-b521-c30235327673.jpg"
+              },
+              {
+                "name": "Pharmacovigilance services",
+                "media_id": null,
+                "media_url": "http://cms.infikor.com/storage/media/4/254b755e-4f46-4bc8-9551-59d5d9488be4.jpg"
+              }
+            ],
+            "label": null
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "type": "benefits",
+        "name": "Benefits",
+        "order": 3,
+        "content_elements": [
+          {
+            "name": "section_key",
+            "type": "text",
+            "value": "why_infikor",
+            "label": null
+          },
+          {
+            "name": "heading",
+            "type": "heading",
+            "value": "The INFIKOR approach",
+            "label": null
+          },
+          {
+            "name": "description",
+            "type": "textarea",
+            "value": "Investment is combined with practical partnership and healthcare-sector experience.",
+            "label": null
+          },
+          {
+            "name": "items",
+            "type": "repeater",
+            "value": [
+              {
+                "heading": "Healthcare expertise",
+                "description": "Specialist experience in pharmaceuticals, medical technology and biotechnology."
+              },
+              {
+                "heading": "Working with founders",
+                "description": "Partnerships help founders develop their businesses alongside financial support."
+              },
+              {
+                "heading": "International networks",
+                "description": "Connections to advisers, partners and markets across borders."
+              },
+              {
+                "heading": "Capital for growth",
+                "description": "Investment supports the expansion of healthcare businesses."
+              }
+            ],
+            "label": null
+          },
+          {
+            "name": "featured_image",
+            "type": "media",
+            "value": {
+              "id": 11,
+              "name": "img-4",
+              "file_name": "51c60a35-a311-4feb-8d47-06c2c22f7cec.jpg",
+              "mime_type": "image/jpeg",
+              "url": "http://cms.infikor.com/storage/media/11/51c60a35-a311-4feb-8d47-06c2c22f7cec.jpg"
+            },
+            "label": null
+          }
+        ]
+      },
+      {
+        "id": 5,
+        "type": "subsidiaries",
+        "name": "Subsidiaries",
+        "order": 4,
+        "content_elements": [
+          {
+            "name": "section_key",
+            "type": "text",
+            "value": "subsidiaries",
+            "label": null
+          },
+          {
+            "name": "heading",
+            "type": "heading",
+            "value": "Group companies",
+            "label": null
+          },
+          {
+            "name": "description",
+            "type": "textarea",
+            "value": "Established businesses operate with shared strategic support from INFIKOR.",
+            "label": null
+          },
+          {
+            "name": "source",
+            "type": "json",
+            "value": {
+              "route": "api.subsidiaries.index",
+              "path": "/api/subsidiaries",
+              "authentication": "legacy_hmac",
+              "exclude_subsidiary_id": 1
+            },
+            "label": null
+          },
+          {
+            "name": "button_label",
+            "type": "text",
+            "value": "Explore companies",
+            "label": null
+          },
+          {
+            "name": "button_url",
+            "type": "url",
+            "value": "https://infikor.com/subsidiaries.html",
+            "label": null
+          }
+        ]
+      },
+      {
+        "id": 6,
+        "type": "text",
+        "name": "Text",
+        "order": 5,
+        "content_elements": [
+          {
+            "name": "section_key",
+            "type": "text",
+            "value": "global_presence",
+            "label": null
+          },
+          {
+            "name": "heading",
+            "type": "heading",
+            "value": "International presence",
+            "label": null
+          },
+          {
+            "name": "countries",
+            "type": "repeater",
+            "value": [
+              "Benin",
+              "Georgia",
+              "Ghana",
+              "Moldova",
+              "Uzbekistan",
+              "Mali",
+              "Malaysia",
+              "Niger",
+              "Ivory Coast",
+              "Cameroon",
+              "Kyrgyzstan",
+              "Senegal",
+              "Turkmenistan",
+              "Tajikistan",
+              "Togo",
+              "United Arab Emirates",
+              "India",
+              "Azerbaijan",
+              "Ukraine",
+              "Qatar",
+              "Oman",
+              "Burkina Faso",
+              "Central African Republic",
+              "Republic of the Congo",
+              "Gabon",
+              "Guinea",
+              "Mauritius",
+              "Mauritania",
+              "Democratic Republic of the Congo",
+              "Chad",
+              "Madagascar",
+              "Bahrain"
+            ],
+            "label": null
+          },
+          {
+            "name": "map",
+            "type": "image",
+            "value": null,
+            "label": null
+          }
+        ]
+      },
+      {
+        "id": 7,
+        "type": "blog-list",
+        "name": "Blog List",
+        "order": 6,
+        "content_elements": [
+          {
+            "name": "section_key",
+            "type": "text",
+            "value": "latest_updates",
+            "label": null
+          },
+          {
+            "name": "heading",
+            "type": "heading",
+            "value": "Company and industry news",
+            "label": null
+          },
+          {
+            "name": "source",
+            "type": "json",
+            "value": {
+              "route": "api.v1.subsidiaries.blogs-news",
+              "path": "/api/v1/subsidiaries/1/blogs-news",
+              "authentication": "legacy_hmac",
+              "subsidiary_id": 1,
+              "blogs_limit": 3,
+              "news_limit": 3
+            },
+            "label": null
+          },
+          {
+            "name": "button_label",
+            "type": "text",
+            "value": "Browse updates",
+            "label": null
+          },
+          {
+            "name": "button_url",
+            "type": "url",
+            "value": "https://infikor.com/blog.html",
+            "label": null
+          }
+        ]
+      },
+      {
+        "id": 8,
+        "type": "cta",
+        "name": "CTA",
+        "order": 7,
+        "content_elements": [
+          {
+            "name": "section_key",
+            "type": "text",
+            "value": "contact_cta",
+            "label": null
+          },
+          {
+            "name": "heading",
+            "type": "heading",
+            "value": "Connect with INFIKOR",
+            "label": null
+          },
+          {
+            "name": "email",
+            "type": "text",
+            "value": "info@infikor.com",
+            "label": null
+          },
+          {
+            "name": "phone",
+            "type": "text",
+            "value": "+971 48760540",
+            "label": null
+          },
+          {
+            "name": "button_label",
+            "type": "text",
+            "value": "Contact Us",
+            "label": null
+          },
+          {
+            "name": "button_url",
+            "type": "url",
+            "value": "https://infikor.com/contact-us.html",
+            "label": null
+          }
+        ]
+      },
+      {
+        "id": 9,
+        "type": "text",
+        "name": "Text",
+        "order": 8,
+        "content_elements": [
+          {
+            "name": "section_key",
+            "type": "text",
+            "value": "footer_introduction",
+            "label": null
+          },
+          {
+            "name": "heading",
+            "type": "heading",
+            "value": "INFIKOR Holdings",
+            "label": null
+          },
+          {
+            "name": "description",
+            "type": "textarea",
+            "value": "Based in Dubai since 2022, INFIKOR Holdings invests in healthcare and provides strategic direction to its group companies.",
+            "label": null
+          },
+          {
+            "name": "logo",
+            "type": "image",
+            "value": null,
+            "label": null
+          },
+          {
+            "name": "links",
+            "type": "repeater",
+            "value": [
+              {
+                "label": "Home",
+                "url": "https://infikor.com/"
+              },
+              {
+                "label": "About Us",
+                "url": "https://infikor.com/about-us.html"
+              },
+              {
+                "label": "Subsidiaries",
+                "url": "https://infikor.com/subsidiaries.html"
+              },
+              {
+                "label": "Blog & News",
+                "url": "https://infikor.com/blog.html"
+              },
+              {
+                "label": "Contact Us",
+                "url": "https://infikor.com/contact-us.html"
+              }
+            ],
+            "label": null
+          },
+          {
+            "name": "social_links",
+            "type": "repeater",
+            "value": [
+              {
+                "label": "Instagram",
+                "url": "https://www.instagram.com/sky_pharma_/"
+              },
+              {
+                "label": "Facebook",
+                "url": "https://www.facebook.com/skypharmaworld"
+              }
+            ],
+            "label": null
+          }
+        ]
+      },
+      {
+        "id": 18,
+        "type": "about-us",
+        "name": "About Us",
+        "order": 9,
+        "content_elements": [
+          {
+            "name": "home_about_us_heading",
+            "type": "text",
+            "value": "About INFIKOR",
+            "label": null
+          },
+          {
+            "name": "home_about_us_deatils",
+            "type": "paragraph",
+            "value": "NFIKOR Holdings, headquartered in Dubai and established in 2022, is a visionary investment and strategic management group focused on advancing global healthcare. Founded after the successful establishment of several high-performing pharmaceutical companies, INFIKOR was envisioned as a unified platform to bring these companies together under a cohesive strategic structure—promoting collaboration, operational excellence, and sustainable long-term growth.",
+            "label": null
+          },
+          {
+            "name": "home_about_us_sub_heading",
+            "type": "heading",
+            "value": "Your Strategic Partner in Health & Pharma Investments",
+            "label": null
+          },
+          {
+            "name": "home_about_us_sub_read_more_button",
+            "type": "url",
+            "value": null,
+            "label": null
+          },
+          {
+            "name": "home_about_us_feature_image",
+            "type": "media",
+            "value": {
+              "id": 26,
+              "name": "blog-4",
+              "file_name": "0a92284f-2078-405b-a68a-74768892db42.jpg",
+              "mime_type": "image/jpeg",
+              "url": "http://cms.infikor.com/storage/media/26/0a92284f-2078-405b-a68a-74768892db42.jpg"
+            },
+            "label": null
+          }
+        ]
+      },
+      {
+        "id": 19,
+        "type": "subsidiaries",
+        "name": "Subsidiaries",
+        "order": 10,
+        "content_elements": [
+          {
+            "name": "home_Subsidiaries",
+            "type": "text",
+            "value": "Subsidiaries",
+            "label": null
+          },
+          {
+            "name": "home_subsediary_heading",
+            "type": "heading",
+            "value": "Our Subsidiary Companies",
+            "label": null
+          },
+          {
+            "name": "home_subsediary_description",
+            "type": "textarea",
+            "value": "These companies were successfully operating prior to the founding of INFIKOR in 2022 and now benefit from its strategic leadership:",
+            "label": null
+          },
+          {
+            "name": "home_subsediary_slider",
+            "type": "repeater",
+            "value": [
+              {
+                "name": "Sance Steriles Pvt. Ltd.",
+                "country": "India",
+                "description": "Sterile medicine manufacturing, import/export of healthcare products.",
+                "website": null,
+                "image": null
+              },
+              {
+                "name": "Skynity Pharma Sdn. Bhd.",
+                "country": "Malaysia",
+                "description": "Pharmaceutical sales and marketing, logistics, regulatory affairs, and licensing.",
+                "website": null,
+                "image": null
+              },
+              {
+                "name": "Skynity Lifesciences",
+                "country": "Dubai",
+                "description": "Skynity Life Sciences, based in Dubai, UAE, is a strategic arm of the INFIKOR Group, overseeing the company’s retail and tender pharmaceutical operations across French-speaking Africa.",
+                "website": null,
+                "image": null
+              },
+              {
+                "name": "Sance Sky Scientific",
+                "country": "GCC",
+                "description": "Sance Scientific Office marks a key milestone in our GCC expansion strategy, strengthening our presence and infrastructure across the UAE, Bahrain, Qatar, and Oman.",
+                "website": null,
+                "image": null
+              },
+              {
+                "name": "AICE Healthcare",
+                "country": "Bangalore, India",
+                "description": "Eye care support services, practice development, behavioural insights for eye care professionals.",
+                "website": "aicehealthcare.com",
+                "image": null
+              },
+              {
+                "name": "Skymed Pharma",
+                "country": "Dubai, UAE",
+                "description": "Regulatory strategy, licensing, CIS and GCC region distribution.",
+                "website": "skymedpharma.com",
+                "image": null
+              },
+              {
+                "name": "LLC Solutions",
+                "country": "Ukraine",
+                "description": "Pharmaceutical support services and operational consulting in Ukraine.",
+                "website": "solutionsukraine.com",
+                "image": null
+              },
+              {
+                "name": "Gydan Lifescience Pvt. Ltd.",
+                "country": "India",
+                "description": "Development, manufacturing, and marketing of generic pharmaceuticals.",
+                "website": null,
+                "image": null
+              }
+            ],
+            "label": null
+          }
+        ]
+      }
+    ]
+  },
+  "meta": {
+    "requested_language": "en",
+    "content_language": "en",
+    "is_fallback": false,
+    "text_direction": "ltr"
+  }
+}
