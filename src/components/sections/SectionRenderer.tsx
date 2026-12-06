@@ -85,7 +85,7 @@ const SECTION_TYPE_REGISTRY: Record<
 // Section keys that do not correspond to page body sections in already-ui/index.html.
 // Specifically: 'footer_introduction' is metadata for the Footer component itself,
 // and 'contact_cta' is not part of the already-ui homepage layout.
-const IGNORED_SECTION_KEYS = new Set(['contact_cta', 'footer_introduction']);
+const IGNORED_SECTION_KEYS = new Set(['contact_cta', 'footer_introduction', 'page_banner']);
 
 // Resolve component: Exact Key -> Content Element Heuristic -> Normalized Key -> Generic Type
 function resolveSectionComponent(

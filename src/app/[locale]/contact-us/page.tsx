@@ -16,6 +16,7 @@ import {
   LOCALE_LABELS,
   type SupportedLocale,
 } from '@/config/constants';
+import { getTranslations } from '@/config/i18n';
 
 interface PageProps {
   params: Promise<{ locale: string }>;
@@ -62,7 +63,13 @@ export default async function ContactUsPage({ params }: PageProps) {
   }
 
   const { sections, seo } = result.data;
-  const pageTitle = result.data.page?.title || 'Contact Us';
+  const t = getTranslations(validLocale);
+  const useLocalizedStatic =
+    validLocale !== DEFAULT_LOCALE &&
+    (result.source === 'fixture' || result.meta?.is_fallback === true);
+  const pageTitle = useLocalizedStatic
+    ? t.contact.pageTitle
+    : result.data.page?.title || t.contact.pageTitle;
   const textDirection = result.meta?.text_direction || LOCALE_LABELS[validLocale]?.dir || 'ltr';
 
   return (

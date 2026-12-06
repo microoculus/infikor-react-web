@@ -8,6 +8,7 @@ import { Container } from '@/components/ui/Container';
 import { ContactForm } from '@/components/contact/ContactForm';
 import { SlickSlider } from '@/components/ui/SlickSlider';
 import type { SupportedLocale } from '@/config/constants';
+import { getTranslations } from '@/config/i18n';
 
 interface ContactInformationSectionProps {
   section: PageSection;
@@ -80,6 +81,11 @@ export function ContactInformationSection({
   locale,
   allSections,
 }: ContactInformationSectionProps) {
+  const t = getTranslations(locale);
+  const isNonEnglishFixture =
+    locale !== 'en' &&
+    getTextValue(section, 'office_label', '') === 'Head Office';
+
   // Extract narrative content from contact_intro section (Section 16 in API) if present in allSections,
   // falling back to section itself or verified defaults.
   const introSection =
@@ -91,40 +97,48 @@ export function ContactInformationSection({
       );
     }) || section;
 
-  const eyebrow = getTextValue(
-    introSection,
-    'eyebrow',
-    getTextValue(section, 'eyebrow', 'Our Focus Areas')
-  );
-  const heading = getHeadingValue(
-    introSection,
-    'heading',
-    getHeadingValue(section, 'heading', 'Let’s connect and create impact')
-  );
-  const description = getTextValue(
-    introSection,
-    'description',
-    getTextValue(
-      section,
-      'description',
-      'We welcome conversations with partners, healthcare innovators and industry representatives. Get in touch with the INFIKOR team.'
-    )
-  );
+  const eyebrow = isNonEnglishFixture
+    ? t.contact.introEyebrow
+    : getTextValue(
+        introSection,
+        'eyebrow',
+        getTextValue(section, 'eyebrow', t.contact.introEyebrow)
+      );
+  const heading = isNonEnglishFixture
+    ? t.contact.introHeading
+    : getHeadingValue(
+        introSection,
+        'heading',
+        getHeadingValue(section, 'heading', t.contact.introHeading)
+      );
+  const description = isNonEnglishFixture
+    ? t.contact.introDescription
+    : getTextValue(
+        introSection,
+        'description',
+        getTextValue(section, 'description', t.contact.introDescription)
+      );
 
   // Extract contact details directly from contact_information (Section 17 in API)
-  const officeLabel = getTextValue(section, 'office_label', 'Head Office');
+  const officeLabel = isNonEnglishFixture
+    ? t.contact.headOffice
+    : getTextValue(section, 'office_label', t.contact.headOffice);
   const address = getTextValue(
     section,
     'address',
     'Meydan Grandstand, 6th Floor, Meydan Road, Nad Al Sheba, Dubai, UAE'
   );
 
-  const phoneLabel = getTextValue(section, 'phone_label', 'Phone');
+  const phoneLabel = isNonEnglishFixture
+    ? t.contact.phone
+    : getTextValue(section, 'phone_label', t.contact.phone);
   const phone = getTextValue(section, 'phone', '+971 48760540');
   const phoneLink = getTextValue(section, 'phone_link', '');
   const phoneHref = phoneLink || `tel:${phone.replace(/\s+/g, '')}`;
 
-  const emailLabel = getTextValue(section, 'email_label', 'Email');
+  const emailLabel = isNonEnglishFixture
+    ? t.contact.email
+    : getTextValue(section, 'email_label', t.contact.email);
   const email = getTextValue(section, 'email', 'info@infikor.com');
   const emailLink = getTextValue(section, 'email_link', '');
   const emailHref = emailLink || `mailto:${email.trim()}`;
@@ -229,7 +243,7 @@ export function ContactInformationSection({
 
             {/* Right Column matching col-md-4 offset-md-2 */}
             <div className="md:col-span-5 md:col-start-8">
-              <ContactForm />
+              <ContactForm locale={locale} />
             </div>
           </div>
         </Container>
@@ -242,10 +256,10 @@ export function ContactInformationSection({
         <Container size="default">
           <div className="mb-8 sm:mb-10 text-start">
             <h5 className="font-1 text-sm sm:text-base font-medium text-[#575757] uppercase tracking-wider mb-2">
-              Regional Office Contact
+              {t.contact.regionalEyebrow}
             </h5>
             <h2 className="secondary-font text-2xl sm:text-3xl lg:text-[2.5rem] font-normal primary-text-color leading-[1.2]">
-              Our Subsidiary Companies
+              {t.contact.regionalHeading}
             </h2>
           </div>
 

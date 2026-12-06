@@ -12,6 +12,7 @@ import {
 import { Container } from '@/components/ui/Container';
 import { getPosts } from '@/lib/cms/services';
 import type { SupportedLocale } from '@/config/constants';
+import { getTranslations } from '@/config/i18n';
 import { ArrowRight } from 'lucide-react';
 
 interface BlogListSectionProps {
@@ -20,8 +21,9 @@ interface BlogListSectionProps {
 }
 
 export async function BlogListSection({ section, locale }: BlogListSectionProps) {
-  const heading = getHeadingValue(section, 'heading', 'Company and industry news');
-  const buttonLabel = getTextValue(section, 'button_label', 'Browse updates');
+  const t = getTranslations(locale);
+  const heading = getHeadingValue(section, 'heading', t.blog.latestUpdates);
+  const buttonLabel = getTextValue(section, 'button_label', t.home.browseUpdates);
   const buttonUrlRaw = getUrlValue(section, 'button_url', `/${locale}/blog`);
 
   const targetUrl = buttonUrlRaw.includes('blog')
@@ -47,7 +49,7 @@ export async function BlogListSection({ section, locale }: BlogListSectionProps)
             href={targetUrl}
             className="inline-flex items-center gap-1.5 text-sm font-medium primary-text-color hover:underline whitespace-nowrap group/link"
           >
-            <span>{buttonLabel || 'Browse updates'}</span>
+            <span>{buttonLabel || t.home.browseUpdates}</span>
             <ArrowRight className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover/link:translate-x-1" />
           </Link>
         </div>

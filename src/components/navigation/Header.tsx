@@ -13,6 +13,7 @@ import {
   type SupportedLocale,
   DEFAULT_LOCALE,
 } from '@/config/constants';
+import { getTranslations } from '@/config/i18n';
 import { cn } from '@/lib/utils/cn';
 import { dropdownVariants } from '@/components/animations/motion-variants';
 
@@ -28,6 +29,7 @@ export function Header({
   siteName = 'INFIKOR Holdings',
 }: HeaderProps) {
   const pathname = usePathname();
+  const t = getTranslations(currentLocale);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [langDropdownOpen, setLangDropdownOpen] = useState(false);
   const shouldReduceMotion = useReducedMotion();
@@ -155,7 +157,7 @@ export function Header({
                   )}
                   aria-current={active ? 'page' : undefined}
                 >
-                  <span>{item.label}</span>
+                  <span>{t.nav[item.key as keyof typeof t.nav] || item.label}</span>
                   {active && (
                     <motion.span
                       layoutId="activeNavIndicator"
@@ -203,7 +205,7 @@ export function Header({
                     className="absolute right-0 mt-2 w-52 rounded-xl bg-white shadow-xl ring-1 ring-black/5 py-1.5 z-50 focus:outline-hidden border border-[#E2E8F0]"
                   >
                     <div className="px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#94A3B8] border-b border-[#F1F5F9]">
-                      Select Language
+                      {t.header.selectLanguage}
                     </div>
                     {SUPPORTED_LOCALES.map((locale) => {
                       const info = LOCALE_LABELS[locale];
@@ -286,7 +288,7 @@ export function Header({
             className="lg:hidden border-t border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 overflow-hidden"
           >
             <p className="text-[11px] font-bold text-[#64748B] uppercase tracking-wider mb-2">
-              Select Language
+              {t.header.selectLanguage}
             </p>
             <div className="grid grid-cols-2 gap-2">
               {SUPPORTED_LOCALES.map((locale) => (
@@ -361,7 +363,7 @@ export function Header({
                       )}
                       aria-current={active ? 'page' : undefined}
                     >
-                      <span>{item.label}</span>
+                      <span>{t.nav[item.key as keyof typeof t.nav] || item.label}</span>
                       {active && <span className="w-2 h-2 rounded-full bg-[#3F4083]" />}
                     </Link>
                   </motion.div>
@@ -376,7 +378,7 @@ export function Header({
                 onClick={() => setMobileMenuOpen(false)}
                 className="w-full min-h-[44px] flex items-center justify-center py-2.5 px-4 bg-[#3F4083] text-white text-sm font-medium rounded-xl hover:bg-[#313272] transition-colors shadow-xs"
               >
-                Contact Us
+                {t.nav.contact}
               </Link>
             </div>
           </motion.div>

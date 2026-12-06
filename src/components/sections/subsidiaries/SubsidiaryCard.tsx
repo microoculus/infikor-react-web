@@ -15,10 +15,15 @@ interface SubsidiaryCardProps {
 export function SubsidiaryCard({
   record,
   readMoreLabel = 'Read more',
+  locale = 'en',
 }: SubsidiaryCardProps) {
   const imageSrc = record.logo_url || '/img/sky.jpg';
   const isRemote = imageSrc.startsWith('http://') || imageSrc.startsWith('https://');
-  const detailUrl = record.detail_url || (record.domain ? `https://${record.domain.replace(/^https?:\/\//i, '')}` : '#');
+  const rawDetailUrl = record.detail_url || (record.domain ? `https://${record.domain.replace(/^https?:\/\//i, '')}` : '#');
+  const detailUrl =
+    rawDetailUrl.startsWith('/') && !rawDetailUrl.startsWith(`/${locale}/`)
+      ? `/${locale}${rawDetailUrl}`
+      : rawDetailUrl;
 
   return (
     <div className="flex flex-col bg-transparent border-0 select-none group">

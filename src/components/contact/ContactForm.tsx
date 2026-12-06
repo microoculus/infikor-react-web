@@ -1,6 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
+import { getTranslations } from '@/config/i18n';
+import type { SupportedLocale } from '@/config/constants';
 
 interface FormValues {
   name: string;
@@ -16,7 +18,12 @@ const INITIAL_VALUES: FormValues = {
   message: '',
 };
 
-export function ContactForm() {
+interface ContactFormProps {
+  locale?: SupportedLocale;
+}
+
+export function ContactForm({ locale = 'en' }: ContactFormProps) {
+  const t = getTranslations(locale);
   const [values, setValues] = useState<FormValues>(INITIAL_VALUES);
   const [submitted, setSubmitted] = useState(false);
 
@@ -33,16 +40,16 @@ export function ContactForm() {
   return (
     <div className="w-full">
       <h5 className="font-1 text-base sm:text-lg font-medium text-[#575757] mb-4">
-        Leave Us a Message
+        {t.contact.leaveMessage}
       </h5>
 
       {submitted ? (
         <div className="p-6 bg-[#F8FAFC] border border-[#E2E8F0] rounded-none text-center space-y-4">
           <p className="text-base font-medium text-[#06060B]">
-            Thank you for reaching out, {values.name}!
+            {t.contact.thankYouPrefix} {values.name}!
           </p>
           <p className="text-sm text-[#575757]">
-            Your inquiry has been validated. You can also directly reach us at{' '}
+            {t.contact.inquiryValidatedPrefix}{' '}
             <a href="mailto:info@infikor.com" className="text-[#3F4083] font-medium underline">
               info@infikor.com
             </a>
@@ -55,13 +62,15 @@ export function ContactForm() {
             }}
             className="text-xs text-[#3F4083] hover:underline uppercase tracking-wider font-semibold"
           >
-            Send Another Message
+            {t.contact.sendAnother}
           </button>
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-sm font-normal text-[#212529] mb-1">Name</label>
+            <label className="block text-sm font-normal text-[#212529] mb-1">
+              {t.contact.nameLabel}
+            </label>
             <input
               id="form_name"
               type="text"
@@ -69,13 +78,15 @@ export function ContactForm() {
               value={values.name}
               onChange={handleChange}
               className="w-full px-3.5 py-2.5 text-sm rounded-none border border-[#CED4DA] bg-white text-[#212529] placeholder:text-[#6C757D] focus:border-[#3F4083] focus:outline-hidden transition-colors"
-              placeholder="Full Name *"
+              placeholder={t.contact.namePlaceholder}
               required
             />
           </div>
 
           <div>
-            <label className="block text-sm font-normal text-[#212529] mb-1">Email</label>
+            <label className="block text-sm font-normal text-[#212529] mb-1">
+              {t.contact.emailLabel}
+            </label>
             <input
               id="form_email"
               type="email"
@@ -83,13 +94,15 @@ export function ContactForm() {
               value={values.email}
               onChange={handleChange}
               className="w-full px-3.5 py-2.5 text-sm rounded-none border border-[#CED4DA] bg-white text-[#212529] placeholder:text-[#6C757D] focus:border-[#3F4083] focus:outline-hidden transition-colors"
-              placeholder="Email *"
+              placeholder={t.contact.emailPlaceholder}
               required
             />
           </div>
 
           <div>
-            <label className="block text-sm font-normal text-[#212529] mb-1">Phone</label>
+            <label className="block text-sm font-normal text-[#212529] mb-1">
+              {t.contact.phoneLabel}
+            </label>
             <input
               id="form_phone"
               type="text"
@@ -97,20 +110,22 @@ export function ContactForm() {
               value={values.phone}
               onChange={handleChange}
               className="w-full px-3.5 py-2.5 text-sm rounded-none border border-[#CED4DA] bg-white text-[#212529] placeholder:text-[#6C757D] focus:border-[#3F4083] focus:outline-hidden transition-colors"
-              placeholder="Contact No. *"
+              placeholder={t.contact.phonePlaceholder}
               required
             />
           </div>
 
           <div>
-            <label className="block text-sm font-normal text-[#212529] mb-1">Message</label>
+            <label className="block text-sm font-normal text-[#212529] mb-1">
+              {t.contact.messageLabel}
+            </label>
             <textarea
               name="message"
               value={values.message}
               onChange={handleChange}
               rows={5}
               className="w-full px-3.5 py-2.5 text-sm rounded-none border border-[#CED4DA] bg-white text-[#212529] placeholder:text-[#6C757D] focus:border-[#3F4083] focus:outline-hidden transition-colors"
-              placeholder="Comments"
+              placeholder={t.contact.messagePlaceholder}
             />
           </div>
 
@@ -119,7 +134,7 @@ export function ContactForm() {
               type="submit"
               className="px-6 py-2.5 text-sm font-medium text-white primary-bg-color hover:bg-[#313272] transition-colors rounded-none"
             >
-              Submit
+              {t.contact.submit}
             </button>
           </div>
         </form>

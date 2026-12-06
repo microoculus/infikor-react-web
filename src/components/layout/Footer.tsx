@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { siteConfig } from '@/config/site';
 import { MAIN_NAV_ITEMS, getLocalizedPath } from '@/config/navigation';
 import { DEFAULT_LOCALE, type SupportedLocale } from '@/config/constants';
+import { getTranslations } from '@/config/i18n';
 import { Container } from '@/components/ui/Container';
 
 export interface FooterProps {
@@ -25,11 +26,10 @@ export function Footer({
   contactPhone = null,
 }: FooterProps) {
   const currentYear = new Date().getFullYear();
+  const t = getTranslations(currentLocale);
 
   const finalLogo = logoUrl || '/images/logo-l.png';
-  const finalIntro =
-    companyIntro ||
-    'INFIKOR Holdings, headquartered in Dubai and established in 2022, is a visionary investment and strategic management group focused on advancing global healthcare.';
+  const finalIntro = companyIntro || t.footer.intro;
   const finalEmail = contactEmail || siteConfig.contact.email;
   const finalPhone = contactPhone || siteConfig.contact.phone;
 
@@ -106,7 +106,7 @@ export function Footer({
             {/* Col 2: Menu matching col-md-3 offset-md-3 */}
             <div className="md:col-span-3 md:col-start-7 space-y-4">
               <h5 className="secondary-font text-lg font-medium text-white mb-4">
-                Menu
+                {t.footer.menuHeading}
               </h5>
               <ul className="space-y-2.5 text-sm">
                 {MAIN_NAV_ITEMS.map((item) => (
@@ -115,7 +115,7 @@ export function Footer({
                       href={getLocalizedPath(item.path, currentLocale)}
                       className="text-white/80 hover:text-white transition-colors"
                     >
-                      {item.label}
+                      {t.nav[item.key as keyof typeof t.nav] || item.label}
                     </Link>
                   </li>
                 ))}
@@ -125,7 +125,7 @@ export function Footer({
             {/* Col 3: Support matching col-md-3 */}
             <div className="md:col-span-3 space-y-4">
               <h5 className="secondary-font text-lg font-medium text-white mb-4">
-                Support
+                {t.footer.supportHeading}
               </h5>
               <ul className="space-y-3 text-sm text-white/80">
                 <li>
@@ -169,7 +169,7 @@ export function Footer({
         <Container size="default">
           <div className="text-center text-xs text-white/70">
             <p className="mb-0">
-              © Copyright {currentYear} - Infikor. All Rights Reserved.
+              © Copyright {currentYear} - {t.footer.copyrightSuffix}
             </p>
           </div>
         </Container>

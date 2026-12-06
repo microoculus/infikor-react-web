@@ -2,7 +2,6 @@ import React from 'react';
 import { notFound } from 'next/navigation';
 import { Header } from '@/components/navigation/Header';
 import { Footer } from '@/components/layout/Footer';
-import { DevApiInspector } from '@/components/layout/DevApiInspector';
 import { getSubsidiary } from '@/lib/cms/services';
 import {
   SUPPORTED_LOCALES,
@@ -64,7 +63,6 @@ export default async function LocaleLayout({
         contactPhone={subsidiary?.contact?.phone}
         contactAddress={subsidiary?.contact?.address}
       />
-      <DevApiInspector />
     </div>
   );
 }

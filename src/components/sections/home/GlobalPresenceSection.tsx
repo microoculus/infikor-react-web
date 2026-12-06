@@ -8,6 +8,8 @@ import { Container } from '@/components/ui/Container';
 import { SectionWrapper } from '@/components/ui/SectionWrapper';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { Globe, MapPin, Search } from 'lucide-react';
+import type { SupportedLocale } from '@/config/constants';
+import { getTranslations } from '@/config/i18n';
 
 const HomeMap = dynamic(() => import('@/components/home/homeMap'), {
   ssr: false,
@@ -23,6 +25,7 @@ const HomeMap = dynamic(() => import('@/components/home/homeMap'), {
 
 interface GlobalPresenceSectionProps {
   section: PageSection;
+  locale?: SupportedLocale;
 }
 
 const DEFAULT_COUNTRIES = [
@@ -32,7 +35,8 @@ const DEFAULT_COUNTRIES = [
   'Togo', 'Cameroon', 'Ghana',
 ];
 
-export function GlobalPresenceSection({ section }: GlobalPresenceSectionProps) {
+export function GlobalPresenceSection({ section, locale = 'en' }: GlobalPresenceSectionProps) {
+  const t = getTranslations(locale);
   const heading = getHeadingValue(section, 'heading', 'International presence');
   const rawCountries = getRepeaterValue<string>(section, 'countries', []);
   const cmsCountries = rawCountries.length > 0 ? rawCountries : DEFAULT_COUNTRIES;
@@ -57,7 +61,7 @@ export function GlobalPresenceSection({ section }: GlobalPresenceSectionProps) {
         <div className="space-y-12">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <SectionHeading
-              eyebrow="Global Footprint"
+              eyebrow={t.home.globalFootprint}
               title={heading}
               description={description}
             />
@@ -69,9 +73,9 @@ export function GlobalPresenceSection({ section }: GlobalPresenceSectionProps) {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Filter operating country..."
+                placeholder={t.home.filterCountryPlaceholder}
                 className="w-full pl-10 pr-4 py-2.5 bg-white border border-[#CBD5E1] rounded-md text-sm text-[#141724] placeholder:text-[#94A3B8] focus:border-[#3F4083] focus:ring-2 focus:ring-[#3F4083]/20 focus:outline-hidden transition-colors"
-                aria-label="Filter countries"
+                aria-label={t.home.filterCountryPlaceholder}
               />
             </div>
           </div>
@@ -81,10 +85,10 @@ export function GlobalPresenceSection({ section }: GlobalPresenceSectionProps) {
             <div className="flex items-center justify-between pb-4 border-b border-[#F1F5F9] mb-4">
               <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#3F4083]">
                 <Globe className="w-4 h-4" />
-                <span>Operating Hubs & Distribution Channels</span>
+                <span>{t.home.operatingHubs}</span>
               </div>
               <span className="text-xs text-[#64748B] font-mono">
-                {cmsCountries.length} Active Territories
+                {cmsCountries.length} {t.home.activeTerritories}
               </span>
             </div>
 
@@ -96,7 +100,7 @@ export function GlobalPresenceSection({ section }: GlobalPresenceSectionProps) {
           {/* Countries Grid */}
           <div className="space-y-4">
             <h3 className="text-sm font-semibold uppercase tracking-wider text-[#64748B]">
-              Confirmed Operating Locations ({filteredCountries.length})
+              {t.home.confirmedLocations} ({filteredCountries.length})
             </h3>
 
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-3">
@@ -111,7 +115,7 @@ export function GlobalPresenceSection({ section }: GlobalPresenceSectionProps) {
               ))}
               {filteredCountries.length === 0 && (
                 <div className="col-span-full py-6 text-center text-sm text-[#64748B]">
-                  No operating locations match &ldquo;{searchQuery}&rdquo;.
+                  {t.home.noMatchingLocations} &ldquo;{searchQuery}&rdquo;.
                 </div>
               )}
             </div>

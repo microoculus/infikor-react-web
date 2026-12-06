@@ -4,6 +4,8 @@ import React from 'react';
 import Image from 'next/image';
 import { motion, useReducedMotion } from 'framer-motion';
 import type { PageSection } from '@/types/cms';
+import type { SupportedLocale } from '@/config/constants';
+import { getTranslations } from '@/config/i18n';
 import {
   getHeadingValue,
   getTextValue,
@@ -20,6 +22,7 @@ interface BenefitItem {
 
 interface BenefitsSectionProps {
   section: PageSection;
+  locale?: SupportedLocale;
 }
 
 const DEFAULT_BENEFITS: BenefitItem[] = [
@@ -41,9 +44,10 @@ const DEFAULT_BENEFITS: BenefitItem[] = [
   },
 ];
 
-export function BenefitsSection({ section }: BenefitsSectionProps) {
+export function BenefitsSection({ section, locale = 'en' }: BenefitsSectionProps) {
+  const t = getTranslations(locale);
   const shouldReduceMotion = useReducedMotion();
-  const eyebrow = getTextValue(section, 'section_label', 'Why INFIKOR');
+  const eyebrow = getTextValue(section, 'section_label', t.home.whyInfikor);
   const heading = getHeadingValue(section, 'heading', 'What Sets INFIKOR Apart');
   const description = getTextValue(
     section,
@@ -83,7 +87,7 @@ export function BenefitsSection({ section }: BenefitsSectionProps) {
           >
             <div className="space-y-2">
               <h5 className="text-sm sm:text-base font-medium text-white/80 uppercase tracking-wider">
-                {eyebrow || 'Why INFIKOR'}
+                {eyebrow || t.home.whyInfikor}
               </h5>
               <h2 className="secondary-font text-2xl sm:text-3xl lg:text-[2.5rem] font-medium text-white leading-[1.2]">
                 {heading}

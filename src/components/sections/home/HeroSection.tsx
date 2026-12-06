@@ -15,6 +15,7 @@ import { Container } from '@/components/ui/Container';
 import { Button } from '@/components/ui/Button';
 import { ArrowRight } from 'lucide-react';
 import type { SupportedLocale } from '@/config/constants';
+import { getTranslations } from '@/config/i18n';
 import { smoothEase } from '@/components/animations/motion-variants';
 
 interface HeroSectionProps {
@@ -24,6 +25,7 @@ interface HeroSectionProps {
 }
 
 export function HeroSection({ section, locale, allSections }: HeroSectionProps) {
+  const t = getTranslations(locale);
   const shouldReduceMotion = useReducedMotion();
 
   // 1. VIDEO BANNER: Taken directly from API response (hero_banner_bg_video)
@@ -67,7 +69,7 @@ export function HeroSection({ section, locale, allSections }: HeroSectionProps) 
 
   const buttonLabel =
     (aboutSection ? getTextValue(aboutSection, 'button_label') : null) ||
-    getTextValue(section, 'button_label', 'Read more');
+    getTextValue(section, 'button_label', t.home.readMore);
   const buttonUrlRaw =
     (aboutSection ? getUrlValue(aboutSection, 'home_about_us_sub_read_more_button') : null) ||
     getUrlValue(section, 'button_url', `/${locale}/about-us`);

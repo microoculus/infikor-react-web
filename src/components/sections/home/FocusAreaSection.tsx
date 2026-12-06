@@ -4,6 +4,8 @@ import React from 'react';
 import Image from 'next/image';
 import { motion, useReducedMotion } from 'framer-motion';
 import type { PageSection } from '@/types/cms';
+import type { SupportedLocale } from '@/config/constants';
+import { getTranslations } from '@/config/i18n';
 import {
   getHeadingValue,
   getTextValue,
@@ -20,6 +22,7 @@ interface FocusAreaItem {
 
 interface FocusAreaSectionProps {
   section: PageSection;
+  locale?: SupportedLocale;
 }
 
 const DEFAULT_FOCUS_AREAS: FocusAreaItem[] = [
@@ -57,10 +60,11 @@ const DEFAULT_FOCUS_AREAS: FocusAreaItem[] = [
   },
 ];
 
-export function FocusAreaSection({ section }: FocusAreaSectionProps) {
+export function FocusAreaSection({ section, locale = 'en' }: FocusAreaSectionProps) {
+  const t = getTranslations(locale);
   const shouldReduceMotion = useReducedMotion();
 
-  const eyebrow = getTextValue(section, 'section_label', 'Our Focus Areas');
+  const eyebrow = getTextValue(section, 'section_label', t.home.ourFocusAreas);
   const heading = getHeadingValue(section, 'heading', 'Focused Investments. Global Impact.');
   const description = getTextValue(
     section,
@@ -89,7 +93,7 @@ export function FocusAreaSection({ section }: FocusAreaSectionProps) {
             className="lg:col-span-5 space-y-4"
           >
             <h5 className="text-sm sm:text-base font-medium text-[#475569] uppercase tracking-wider">
-              {eyebrow || 'Our Focus Areas'}
+              {eyebrow || t.home.ourFocusAreas}
             </h5>
             <h2 className="secondary-font text-2xl sm:text-3xl lg:text-[2.5rem] font-medium primary-text-color leading-[1.2]">
               {heading}

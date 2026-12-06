@@ -333,6 +333,16 @@ const CONTENT_JSON_SECTION_MAP: Record<string, { sectionKey: string; type: strin
   subsidiaries_section: { sectionKey: 'subsidiaries', type: 'subsidiaries' },
   global_presence_section: { sectionKey: 'global_presence', type: 'global-presence' },
   latest_updates_section: { sectionKey: 'latest_updates', type: 'blog-list' },
+  // About Us sections
+  banner_section: { sectionKey: 'page_banner', type: 'banner' },
+  who_we_are_section: { sectionKey: 'about_intro', type: 'about-us' },
+  leadership_section: { sectionKey: 'leadership', type: 'leadership' },
+  // Subsidiaries Directory section
+  subsidiaries_listing_section: { sectionKey: 'subsidiary_directory', type: 'subsidiary-directory' },
+  // Subsidiary Detail Page sections
+  company_banner_section: { sectionKey: 'company_banner', type: 'company-banner' },
+  company_profile_section: { sectionKey: 'company_profile', type: 'company-profile' },
+  contact_details_section: { sectionKey: 'company_contact_details', type: 'company-contact-details' },
 };
 
 /**
@@ -378,6 +388,39 @@ export function convertContentJsonToSections(contentJson: unknown): PageSection[
       { name: 'section_key', type: 'text', value: sectionKey },
     ];
 
+    if (rawKey === 'vision_mission_values_section') {
+      // Split combined CMS section into Mission/Vision and Company Values sections
+      result.push({
+        id: order + 1,
+        type: 'mission-vision',
+        name: rawSection.title || 'Mission & Vision',
+        order,
+        content_elements: buildContentElements([
+          { name: 'section_key', type: 'text', value: 'mission_vision' },
+          { name: 'heading', type: 'heading', value: flatMap.heading?.value ?? null },
+          { name: 'mission_title', type: 'text', value: flatMap.mission_title?.value ?? null },
+          { name: 'mission', type: 'textarea', value: flatMap.mission_description?.value ?? null },
+          { name: 'vision_title', type: 'text', value: flatMap.vision_title?.value ?? null },
+          { name: 'vision', type: 'textarea', value: flatMap.vision_description?.value ?? null },
+        ]),
+      });
+      order += 1;
+
+      result.push({
+        id: order + 1,
+        type: 'values',
+        name: String(flatMap.values_title?.value || 'Our Values'),
+        order,
+        content_elements: buildContentElements([
+          { name: 'section_key', type: 'text', value: 'company_values' },
+          { name: 'heading', type: 'heading', value: flatMap.values_title?.value ?? 'Our Values' },
+          { name: 'items', type: 'repeater', value: flatMap.values?.value ?? [] },
+        ]),
+      });
+      order += 1;
+      continue;
+    }
+
     if (rawKey === 'hero_section') {
       elements.push(
         { name: 'banner_heading', type: 'heading', value: flatMap.heading?.value ?? null },
@@ -393,6 +436,14 @@ export function convertContentJsonToSections(contentJson: unknown): PageSection[
         { name: 'button_label', type: 'text', value: flatMap.button_text?.value ?? null },
         { name: 'home_about_us_sub_read_more_button', type: 'url', value: flatMap.button_url?.value ?? null },
         { name: 'home_about_us_feature_image', type: 'image', value: flatMap.image?.value ?? null }
+      );
+    } else if (rawKey === 'who_we_are_section') {
+      elements.push(
+        { name: 'section_label', type: 'text', value: flatMap.section_label?.value ?? null },
+        { name: 'heading', type: 'heading', value: flatMap.heading?.value ?? null },
+        { name: 'description', type: 'textarea', value: flatMap.description?.value ?? null },
+        { name: 'supporting_description', type: 'textarea', value: flatMap.additional_description?.value ?? null },
+        { name: 'image', type: 'image', value: flatMap.image?.value ?? null }
       );
     } else {
       for (const [k, v] of Object.entries(flatMap)) {

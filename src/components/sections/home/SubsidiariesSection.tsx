@@ -11,6 +11,7 @@ import {
 import { Container } from '@/components/ui/Container';
 import { SlickSlider } from '@/components/ui/SlickSlider';
 import type { SupportedLocale } from '@/config/constants';
+import { getTranslations } from '@/config/i18n';
 
 interface SubsidiaryCardItem {
   id: number;
@@ -121,7 +122,8 @@ interface SubsidiariesSectionProps {
 }
 
 export function SubsidiariesSection({ section, locale }: SubsidiariesSectionProps) {
-  const eyebrow = getTextValue(section, 'section_label', 'Subsidiaries');
+  const t = getTranslations(locale);
+  const eyebrow = getTextValue(section, 'section_label', t.home.subsidiaries);
   const heading = getHeadingValue(section, 'heading', 'Our Subsidiary Companies');
   const description = getTextValue(
     section,
@@ -136,7 +138,7 @@ export function SubsidiariesSection({ section, locale }: SubsidiariesSectionProp
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-10 items-end mb-10 sm:mb-12">
           <div className="md:col-span-6 space-y-2">
             <h5 className="text-sm sm:text-base font-medium text-[#475569] uppercase tracking-wider">
-              {eyebrow || 'Subsidiaries'}
+              {eyebrow || t.home.subsidiaries}
             </h5>
             <h2 className="secondary-font text-2xl sm:text-3xl lg:text-[2.5rem] font-medium primary-text-color leading-[1.2]">
               {heading || 'Our Subsidiary Companies'}
