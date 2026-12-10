@@ -21,18 +21,33 @@ export interface HeaderProps {
   currentLocale?: SupportedLocale;
   logoUrl?: string | null;
   siteName?: string;
+  availableLanguages?: string[] | null;
 }
 
 export function Header({
   currentLocale = DEFAULT_LOCALE,
   logoUrl = null,
   siteName = 'INFIKOR Holdings',
+  availableLanguages = null,
 }: HeaderProps) {
   const pathname = usePathname();
   const t = getTranslations(currentLocale);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [langDropdownOpen, setLangDropdownOpen] = useState(false);
   const shouldReduceMotion = useReducedMotion();
+
+  // Derive language list dynamically from CMS subsidiary API response, falling back to supported locales
+  const activeLocales: SupportedLocale[] = React.useMemo(() => {
+    if (Array.isArray(availableLanguages) && availableLanguages.length > 0) {
+      const valid = availableLanguages.filter((lang): lang is SupportedLocale =>
+        (SUPPORTED_LOCALES as readonly string[]).includes(lang)
+      );
+      if (valid.length > 0) {
+        return valid;
+      }
+    }
+    return [...SUPPORTED_LOCALES];
+  }, [availableLanguages]);
 
   const langButtonRef = useRef<HTMLButtonElement>(null);
   const langMenuRef = useRef<HTMLDivElement>(null);
@@ -207,7 +222,7 @@ export function Header({
                     <div className="px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#94A3B8] border-b border-[#F1F5F9]">
                       {t.header.selectLanguage}
                     </div>
-                    {SUPPORTED_LOCALES.map((locale) => {
+                    {activeLocales.map((locale) => {
                       const info = LOCALE_LABELS[locale];
                       const isSelected = locale === currentLocale;
 
@@ -291,7 +306,7 @@ export function Header({
               {t.header.selectLanguage}
             </p>
             <div className="grid grid-cols-2 gap-2">
-              {SUPPORTED_LOCALES.map((locale) => (
+              {activeLocales.map((locale) => (
                 <Link
                   key={locale}
                   href={getSwitchedLocalePath(locale)}

@@ -112,31 +112,36 @@ export function FocusAreaSection({ section, locale = 'en' }: FocusAreaSectionPro
               autoplay
               autoplaySpeed={5000}
             >
-              {items.map((item, idx) => (
-                <div
-                  key={idx}
-                  className="relative w-full aspect-3/4 rounded-lg overflow-hidden group select-none"
-                >
-                  {/* Card Image */}
-                  <Image
-                    src={item.image}
-                    alt={item.title}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 350px"
-                    className="object-cover object-center group-hover:scale-105 transition-transform duration-400"
-                  />
+              {items.map((item, idx) => {
+                const isRemote =
+                  item.image.startsWith('http://') || item.image.startsWith('https://');
+                return (
+                  <div
+                    key={idx}
+                    className="relative w-full aspect-3/4 rounded-lg overflow-hidden group select-none"
+                  >
+                    {/* Card Image */}
+                    <Image
+                      src={item.image}
+                      alt={item.title}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 350px"
+                      unoptimized={isRemote}
+                      className="object-cover object-center group-hover:scale-105 transition-transform duration-400"
+                    />
 
-                  {/* Bottom Gradient Overlay */}
-                  <div className="absolute inset-x-0 bottom-0 h-[48%] bg-gradient-to-t from-black/85 via-black/45 to-transparent z-1 pointer-events-none" />
+                    {/* Bottom Gradient Overlay */}
+                    <div className="absolute inset-x-0 bottom-0 h-[48%] bg-gradient-to-t from-black/85 via-black/45 to-transparent z-1 pointer-events-none" />
 
-                  {/* Centered White Title at bottom */}
-                  <div className="absolute inset-x-0 bottom-0 p-5 text-center z-10">
-                    <h5 className="text-base sm:text-lg font-medium text-white leading-snug drop-shadow-sm">
-                      {item.title}
-                    </h5>
+                    {/* Centered White Title at bottom */}
+                    <div className="absolute inset-x-0 bottom-0 p-5 text-center z-10">
+                      <h5 className="text-base sm:text-lg font-medium text-white leading-snug drop-shadow-sm">
+                        {item.title}
+                      </h5>
+                    </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </SlickSlider>
           </div>
         </div>

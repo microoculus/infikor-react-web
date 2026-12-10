@@ -51,6 +51,7 @@ export default async function LocaleLayout({
         currentLocale={validLocale}
         logoUrl={subsidiary?.media?.logo_url}
         siteName={subsidiary?.name}
+        availableLanguages={subsidiary?.languages}
       />
       <main id="main-content" className="flex-1">
         {children}

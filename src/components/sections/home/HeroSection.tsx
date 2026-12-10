@@ -103,7 +103,7 @@ export function HeroSection({ section, locale, allSections }: HeroSectionProps) 
           className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
         >
           {cmsVideo && cmsVideo !== '/videos/banner-videos.mp4' && (
-            <source src={cmsVideo} type="video/mp4" />
+            <source src={cmsVideo} />
           )}
           <source src="/videos/banner-videos.mp4" type="video/mp4" />
           Your browser does not support the video tag.

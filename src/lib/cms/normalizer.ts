@@ -66,6 +66,38 @@ export function getUrlValue(
   return fallback;
 }
 
+function resolveMediaUrlString(rawUrl: string): string {
+  const trimmed = rawUrl.trim();
+  if (!trimmed) return '';
+  if (trimmed.startsWith('http://') || trimmed.startsWith('https://') || trimmed.startsWith('data:')) {
+    return trimmed;
+  }
+  if (trimmed.startsWith('/storage/') || trimmed.startsWith('storage/')) {
+    const base = (process.env.CMS_BASE_URL || 'https://cms.infikor.com').replace(/\/+$/, '');
+    return `${base}/${trimmed.replace(/^\/+/, '')}`;
+  }
+  return trimmed;
+}
+
+function extractMediaUrl(val: unknown): string | null {
+  if (typeof val === 'string') {
+    const resolved = resolveMediaUrlString(val);
+    return resolved || null;
+  }
+  if (val && typeof val === 'object') {
+    const record = val as Record<string, unknown>;
+    const candidateKeys = ['url', 'media_url', 'file_url', 'src', 'path'];
+    for (const key of candidateKeys) {
+      const candidate = record[key];
+      if (typeof candidate === 'string' && candidate.trim() !== '') {
+        const resolved = resolveMediaUrlString(candidate);
+        if (resolved) return resolved;
+      }
+    }
+  }
+  return null;
+}
+
 /**
  * Safely retrieve an image value (url or media metadata) from a section element
  */
@@ -75,12 +107,7 @@ export function getImageValue(
   fallback: string | null = null
 ): string | null {
   const val = getSectionValue<unknown>(section, elementName);
-  if (typeof val === 'string' && val.trim() !== '') return val.trim();
-  if (val && typeof val === 'object' && 'url' in (val as Record<string, unknown>)) {
-    const objUrl = (val as { url?: unknown }).url;
-    if (typeof objUrl === 'string' && objUrl.trim() !== '') return objUrl.trim();
-  }
-  return fallback;
+  return extractMediaUrl(val) ?? fallback;
 }
 
 /**
@@ -92,12 +119,7 @@ export function getVideoValue(
   fallback: string | null = null
 ): string | null {
   const val = getSectionValue<unknown>(section, elementName);
-  if (typeof val === 'string' && val.trim() !== '') return val.trim();
-  if (val && typeof val === 'object' && 'url' in (val as Record<string, unknown>)) {
-    const objUrl = (val as { url?: unknown }).url;
-    if (typeof objUrl === 'string' && objUrl.trim() !== '') return objUrl.trim();
-  }
-  return fallback;
+  return extractMediaUrl(val) ?? fallback;
 }
 
 /**
