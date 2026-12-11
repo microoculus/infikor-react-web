@@ -3,7 +3,6 @@
 import React from 'react';
 import dynamic from 'next/dynamic';
 import type { PageSection } from '@/types/cms';
-import { getHeadingValue, getTextValue } from '@/lib/cms/normalizer';
 import { Container } from '@/components/ui/Container';
 import type { SupportedLocale } from '@/config/constants';
 import { getTranslations } from '@/config/i18n';
@@ -24,30 +23,13 @@ interface GlobalPresenceSectionProps {
   locale?: SupportedLocale;
 }
 
-export function GlobalPresenceSection({ section, locale = 'en' }: GlobalPresenceSectionProps) {
+export function GlobalPresenceSection({ section: _section, locale = 'en' }: GlobalPresenceSectionProps) {
   const t = getTranslations(locale);
-  const heading = getHeadingValue(section, 'heading', '');
-  const description = getTextValue(section, 'description', '');
 
   return (
-    <section className="w-full py-12 sm:py-16 lg:py-20 bg-white border-b border-[#E2E8F0]">
+    <section className="w-full py-10 sm:py-14 lg:py-16 bg-white border-b border-[#E2E8F0]">
       <Container size="default">
-        {(heading || description) && (
-          <div className="max-w-3xl mb-8 sm:mb-10 space-y-3 text-start">
-            {heading && (
-              <h2 className="secondary-font text-2xl sm:text-3xl lg:text-[2.5rem] font-medium primary-text-color leading-[1.2]">
-                {heading}
-              </h2>
-            )}
-            {description && (
-              <p className="text-base sm:text-lg text-[#334155] font-light leading-relaxed">
-                {description}
-              </p>
-            )}
-          </div>
-        )}
-
-        {/* Interactive World Map matching already-ui #map */}
+        {/* Interactive World Map matching already-ui #map (no title/subtitle above map) */}
         <div className="w-full bg-white overflow-hidden" aria-label={t.home.globalFootprint}>
           <HomeMap />
         </div>
