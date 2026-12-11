@@ -108,14 +108,14 @@ async function runTests() {
 
   const videoVal = getVideoValue(homeHeroSection, 'hero_banner_bg_video');
   assert(
-    videoVal === 'http://cms.infikor.com/storage/media/1/59f83e08-79db-4f4c-8bbe-90b5d349fd45.mp4',
+    videoVal === 'https://cms.infikor.com/storage/media/1/59f83e08-79db-4f4c-8bbe-90b5d349fd45.mp4',
     `Hero video extracted from API: ${videoVal}`
   );
 
   const homeAboutSection = CMS_FIXTURES.pages.home.data.sections[9] as unknown as PageSection;
   const aboutImgVal = getImageValue(homeAboutSection, 'home_about_us_feature_image');
   assert(
-    aboutImgVal === 'http://cms.infikor.com/storage/media/26/0a92284f-2078-405b-a68a-74768892db42.jpg',
+    aboutImgVal === 'https://cms.infikor.com/storage/media/26/0a92284f-2078-405b-a68a-74768892db42.jpg',
     `Home about feature image extracted from API: ${aboutImgVal}`
   );
 

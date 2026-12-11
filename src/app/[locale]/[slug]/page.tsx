@@ -35,7 +35,12 @@ interface PageProps {
   params: Promise<{ locale: string; slug: string }>;
 }
 
+export const dynamic = 'force-dynamic';
+
 export function generateStaticParams() {
+  if (process.env.STATIC_EXPORT !== 'true') {
+    return [];
+  }
   const params: Array<{ locale: string; slug: string }> = [];
   for (const locale of SUPPORTED_LOCALES) {
     for (const slug of SUBSIDIARY_PAGE_SLUGS) {

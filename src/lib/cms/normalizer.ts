@@ -69,6 +69,9 @@ export function getUrlValue(
 function resolveMediaUrlString(rawUrl: string): string {
   const trimmed = rawUrl.trim();
   if (!trimmed) return '';
+  if (trimmed.startsWith('http://cms.infikor.com') || trimmed.startsWith('http://infikor.com')) {
+    return trimmed.replace(/^http:\/\//i, 'https://');
+  }
   if (trimmed.startsWith('http://') || trimmed.startsWith('https://') || trimmed.startsWith('data:')) {
     return trimmed;
   }
@@ -181,7 +184,7 @@ export function getPostImage(post: {
   if (!post) return '/img/blog-4.jpg';
 
   if (post.featured_image_url && typeof post.featured_image_url === 'string' && post.featured_image_url.trim() !== '') {
-    return post.featured_image_url.trim();
+    return resolveMediaUrlString(post.featured_image_url);
   }
 
   if (post.slug && CANONICAL_BLOG_SLUG_IMAGES[post.slug]) {

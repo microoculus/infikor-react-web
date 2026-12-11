@@ -20,6 +20,8 @@ interface PageProps {
   params: Promise<{ locale: string }>;
 }
 
+export const dynamic = 'force-dynamic';
+
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale } = await params;
   const validLocale = isValidLocale(locale) ? (locale as SupportedLocale) : DEFAULT_LOCALE;

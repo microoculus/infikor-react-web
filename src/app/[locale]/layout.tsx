@@ -15,7 +15,12 @@ interface LocaleLayoutProps {
   params: Promise<{ locale: string }>;
 }
 
+export const dynamic = 'force-dynamic';
+
 export function generateStaticParams() {
+  if (process.env.STATIC_EXPORT !== 'true') {
+    return [];
+  }
   return SUPPORTED_LOCALES.map((locale) => ({ locale }));
 }
 

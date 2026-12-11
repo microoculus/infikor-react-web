@@ -32,6 +32,8 @@ interface PageProps {
   params: Promise<{ locale: string; slug: string }>;
 }
 
+export const dynamic = 'force-dynamic';
+
 const LOCAL_BLOG_FALLBACKS: Record<number, string> = {
   1: '/img/blogs/blog-1.jpg',
   2: '/img/blogs/blog-2.jpg',

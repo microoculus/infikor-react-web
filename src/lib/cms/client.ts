@@ -77,7 +77,8 @@ export async function cmsGet<T>(
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
 
-  const { revalidate = 3600, tags, ...fetchInit } = options;
+  const { revalidate = 0, tags, ...fetchInit } = options;
+  const effectiveRevalidate = process.env.STATIC_EXPORT === 'true' ? revalidate : 0;
 
   let response: Response;
   try {
@@ -87,7 +88,7 @@ export async function cmsGet<T>(
       headers,
       signal: controller.signal,
       next: {
-        revalidate,
+        revalidate: effectiveRevalidate,
         tags,
       },
     });
