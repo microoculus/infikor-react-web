@@ -51,6 +51,7 @@ next-env.d.ts
 /infikor-api-responses-*/
 infikor-api-responses-*.zip
 /infikor-static-build.zip
+/infikor-airo-deploy.zip
 /.next-export/
 /.static-export-stash/
 /test-infikor-api.sh
