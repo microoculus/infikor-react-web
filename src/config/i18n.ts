@@ -26,6 +26,8 @@ export interface StaticTranslations {
     ourFocusAreas: string;
     whyInfikor: string;
     subsidiaries: string;
+    subsidiariesHeading: string;
+    subsidiariesDescription: string;
     globalFootprint: string;
     operatingHubs: string;
     activeTerritories: string;
@@ -103,6 +105,9 @@ export const STATIC_TRANSLATIONS: Record<SupportedLocale, StaticTranslations> = 
       ourFocusAreas: 'Our Focus Areas',
       whyInfikor: 'Why INFIKOR',
       subsidiaries: 'Subsidiaries',
+      subsidiariesHeading: 'Our Subsidiary Companies',
+      subsidiariesDescription:
+        'These companies were successfully operating prior to the founding of INFIKOR in 2022 and now benefit from its strategic leadership:',
       globalFootprint: 'Global Footprint',
       operatingHubs: 'Operating Hubs & Distribution Channels',
       activeTerritories: 'Active Territories',
@@ -179,6 +184,9 @@ export const STATIC_TRANSLATIONS: Record<SupportedLocale, StaticTranslations> = 
       ourFocusAreas: 'Nos Domaines d’Action',
       whyInfikor: 'Pourquoi INFIKOR',
       subsidiaries: 'Filiales',
+      subsidiariesHeading: 'Nos filiales',
+      subsidiariesDescription:
+        'Ces sociétés fonctionnaient avec succès avant la création d’INFIKOR en 2022 et bénéficient désormais de son leadership stratégique.',
       globalFootprint: 'Présence Mondiale',
       operatingHubs: 'Pôles Opérationnels & Canaux de Distribution',
       activeTerritories: 'Territoires Actifs',
@@ -255,6 +263,9 @@ export const STATIC_TRANSLATIONS: Record<SupportedLocale, StaticTranslations> = 
       ourFocusAreas: 'Наши направления',
       whyInfikor: 'Почему INFIKOR',
       subsidiaries: 'Дочерние компании',
+      subsidiariesHeading: 'Наши дочерние компании',
+      subsidiariesDescription:
+        'Эти компании успешно работали до основания ИНФиКОР в 2022 году и теперь извлекают выгоду из её стратегического лидерства.',
       globalFootprint: 'Глобальное присутствие',
       operatingHubs: 'Операционные центры и каналы дистрибуции',
       activeTerritories: 'Активных территорий',
@@ -331,6 +342,9 @@ export const STATIC_TRANSLATIONS: Record<SupportedLocale, StaticTranslations> = 
       ourFocusAreas: 'Наші напрямки',
       whyInfikor: 'Чому INFIKOR',
       subsidiaries: 'Дочірні компанії',
+      subsidiariesHeading: 'Наші дочірні компанії',
+      subsidiariesDescription:
+        'Ці компанії успішно працювали до заснування ІНФіКОР у 2022 році і тепер отримують переваги від його стратегічного лідерства.',
       globalFootprint: 'Глобальна присутність',
       operatingHubs: 'Операційні центри та канали дистрибуції',
       activeTerritories: 'Активних територій',
@@ -407,6 +421,9 @@ export const STATIC_TRANSLATIONS: Record<SupportedLocale, StaticTranslations> = 
       ourFocusAreas: 'Unsere Schwerpunkte',
       whyInfikor: 'Warum INFIKOR',
       subsidiaries: 'Tochtergesellschaften',
+      subsidiariesHeading: 'Unsere Tochtergesellschaften',
+      subsidiariesDescription:
+        'Diese Unternehmen waren bereits vor der Gründung von INFIKOR im Jahr 2022 erfolgreich tätig und profitieren nun von ihrer strategischen Führung.',
       globalFootprint: 'Globale Präsenz',
       operatingHubs: 'Operative Standorte & Vertriebskanäle',
       activeTerritories: 'Aktive Länder',
@@ -463,4 +480,236 @@ export function getTranslations(locale?: string): StaticTranslations {
     return STATIC_TRANSLATIONS[locale as SupportedLocale];
   }
   return STATIC_TRANSLATIONS[DEFAULT_LOCALE];
+}
+
+export interface LocalizedSubsidiaryText {
+  location: string;
+  description: string;
+}
+
+const SUBSIDIARY_CARD_TRANSLATIONS: Record<
+  SupportedLocale,
+  Record<string, LocalizedSubsidiaryText>
+> = {
+  en: {
+    'sky-pharma': {
+      location: 'Dubai, UAE',
+      description: 'Pharmaceutical sales & marketing, logistics, regulatory affairs, licensing.',
+    },
+    'aice-healthcare': {
+      location: 'Bangalore, India',
+      description: 'Eye care support services, practice development, behavioural insights for eye care professionals.',
+    },
+    'skymed-pharma': {
+      location: 'Dubai, UAE',
+      description: 'Regulatory strategy, licensing, CIS and GCC region distribution.',
+    },
+    'llc-solutions': {
+      location: 'Ukraine',
+      description: 'Pharmaceutical support services and operational consulting in Ukraine.',
+    },
+    'gydan-lifescience': {
+      location: 'India',
+      description: 'Development, manufacturing, and marketing of generic pharmaceuticals.',
+    },
+    blooming: {
+      location: 'Ukraine',
+      description: 'Sales and marketing of medical devices and nutraceuticals.',
+    },
+    'sance-steriles': {
+      location: 'India',
+      description: 'Sterile medicine manufacturing, import/export of healthcare products.',
+    },
+    'skynity-pharma': {
+      location: 'Malaysia',
+      description: 'Pharmaceutical sales and marketing, logistics, regulatory affairs, and licensing.',
+    },
+    'skynity-life-scince': {
+      location: 'Dubai',
+      description: 'Skynity Life Sciences, based in Dubai, UAE, is a strategic arm of the INFIKOR Group, overseeing the company’s retail and tender pharmaceutical operations across French-speaking Africa.',
+    },
+    'sance-sky-scientific': {
+      location: 'GCC',
+      description: 'Sance Scientific Office marks a key milestone in our GCC expansion strategy, strengthening our presence and infrastructure across the UAE, Bahrain, Qatar, and Oman.',
+    },
+  },
+  fr: {
+    'sky-pharma': {
+      location: 'Dubaï, ÉAU',
+      description: 'Ventes et marketing pharmaceutiques, logistique, affaires réglementaires et licences.',
+    },
+    'aice-healthcare': {
+      location: 'Bangalore, Inde',
+      description: 'Services de soutien en soins oculaires, développement de cabinets et analyses comportementales.',
+    },
+    'skymed-pharma': {
+      location: 'Dubaï, ÉAU',
+      description: 'Stratégie réglementaire, licences et distribution dans les régions CEI et CCG.',
+    },
+    'llc-solutions': {
+      location: 'Ukraine',
+      description: 'Services de soutien pharmaceutique et conseil opérationnel en Ukraine.',
+    },
+    'gydan-lifescience': {
+      location: 'Inde',
+      description: 'Développement, fabrication et commercialisation de médicaments génériques.',
+    },
+    blooming: {
+      location: 'Ukraine',
+      description: 'Vente et marketing de dispositifs médicaux et de nutraceutiques.',
+    },
+    'sance-steriles': {
+      location: 'Inde',
+      description: 'Fabrication de médicaments stériles, import/export de produits de santé.',
+    },
+    'skynity-pharma': {
+      location: 'Malaisie',
+      description: 'Ventes et marketing pharmaceutiques, logistique, affaires réglementaires et licences.',
+    },
+    'skynity-life-scince': {
+      location: 'Dubaï',
+      description: 'Skynity Life Sciences, basée à Dubaï, supervise les opérations pharmaceutiques de détail et d’appels d’offres du groupe INFIKOR en Afrique francophone.',
+    },
+    'sance-sky-scientific': {
+      location: 'CCG',
+      description: 'Sance Scientific Office renforce notre présence et notre infrastructure dans les ÉAU, à Bahreïn, au Qatar et à Oman.',
+    },
+  },
+  ru: {
+    'sky-pharma': {
+      location: 'Дубай, ОАЭ',
+      description: 'Фармацевтические продажи и маркетинг, логистика, регуляторные вопросы и лицензирование.',
+    },
+    'aice-healthcare': {
+      location: 'Бангалор, Индия',
+      description: 'Услуги поддержки офтальмологии, развитие клиник и аналитика для специалистов.',
+    },
+    'skymed-pharma': {
+      location: 'Дубай, ОАЭ',
+      description: 'Регуляторная стратегия, лицензирование и дистрибуция в странах СНГ и ССАГПЗ.',
+    },
+    'llc-solutions': {
+      location: 'Украина',
+      description: 'Фармацевтическая поддержка и операционный консалтинг в Украине.',
+    },
+    'gydan-lifescience': {
+      location: 'Индия',
+      description: 'Разработка, производство и маркетинг дженериков.',
+    },
+    blooming: {
+      location: 'Украина',
+      description: 'Продажа и маркетинг медицинских изделий и нутрицевтиков.',
+    },
+    'sance-steriles': {
+      location: 'Индия',
+      description: 'Производство стерильных препаратов, импорт и экспорт медицинской продукции.',
+    },
+    'skynity-pharma': {
+      location: 'Малайзия',
+      description: 'Фармацевтические продажи и маркетинг, логистика, регуляторные вопросы и лицензирование.',
+    },
+    'skynity-life-scince': {
+      location: 'Дубай',
+      description: 'Skynity Life Sciences в Дубае курирует розничные и тендерные фармацевтические операции группы INFIKOR во франкоязычной Африке.',
+    },
+    'sance-sky-scientific': {
+      location: 'ССАГПЗ',
+      description: 'Sance Scientific Office укрепляет присутствие и инфраструктуру группы в ОАЭ, Бахрейне, Катаре и Омане.',
+    },
+  },
+  uk: {
+    'sky-pharma': {
+      location: 'Дубай, ОАЕ',
+      description: 'Фармацевтичні продажі та маркетинг, логістика, регуляторні питання та ліцензування.',
+    },
+    'aice-healthcare': {
+      location: 'Бангалор, Індія',
+      description: 'Послуги підтримки офтальмології, розвиток практик та аналітика для фахівців.',
+    },
+    'skymed-pharma': {
+      location: 'Дубай, ОАЕ',
+      description: 'Регуляторна стратегія, ліцензування та дистрибуція в регіонах СНД і РСАДПЗ.',
+    },
+    'llc-solutions': {
+      location: 'Україна',
+      description: 'Фармацевтична підтримка та операційний консалтинг в Україні.',
+    },
+    'gydan-lifescience': {
+      location: 'Індія',
+      description: 'Розробка, виробництво та маркетинг генеричних лікарських засобів.',
+    },
+    blooming: {
+      location: 'Україна',
+      description: 'Продаж і маркетинг медичних виробів та нутрицевтиків.',
+    },
+    'sance-steriles': {
+      location: 'Індія',
+      description: 'Виробництво стерильних препаратів, імпорт і експорт продукції охорони здоров’я.',
+    },
+    'skynity-pharma': {
+      location: 'Малайзія',
+      description: 'Фармацевтичні продажі та маркетинг, логістика, регуляторні питання та ліцензування.',
+    },
+    'skynity-life-scince': {
+      location: 'Дубай',
+      description: 'Skynity Life Sciences у Дубаї координує роздрібні та тендерні фармацевтичні операції групи INFIKOR у франкомовній Африці.',
+    },
+    'sance-sky-scientific': {
+      location: 'РСАДПЗ',
+      description: 'Sance Scientific Office зміцнює нашу присутність та інфраструктуру в ОАЕ, Бахрейні, Катарі та Омані.',
+    },
+  },
+  de: {
+    'sky-pharma': {
+      location: 'Dubai, VAE',
+      description: 'Pharmazeutischer Vertrieb & Marketing, Logistik, Zulassungswesen und Lizenzierung.',
+    },
+    'aice-healthcare': {
+      location: 'Bangalore, Indien',
+      description: 'Unterstützungsdienste für Augenheilkunde, Praxisentwicklung und Verhaltensanalysen.',
+    },
+    'skymed-pharma': {
+      location: 'Dubai, VAE',
+      description: 'Regulatorische Strategie, Lizenzierung und Distribution in den GUS- und GCC-Regionen.',
+    },
+    'llc-solutions': {
+      location: 'Ukraine',
+      description: 'Pharmazeutische Unterstützungsdienste und operative Beratung in der Ukraine.',
+    },
+    'gydan-lifescience': {
+      location: 'Indien',
+      description: 'Entwicklung, Herstellung und Vermarktung von Generika.',
+    },
+    blooming: {
+      location: 'Ukraine',
+      description: 'Vertrieb und Marketing von Medizinprodukten und Nutrazeutika.',
+    },
+    'sance-steriles': {
+      location: 'Indien',
+      description: 'Sterile Arzneimittelherstellung, Import/Export von Gesundheitsprodukten.',
+    },
+    'skynity-pharma': {
+      location: 'Malaysia',
+      description: 'Pharmazeutischer Vertrieb & Marketing, Logistik, Zulassungswesen und Lizenzierung.',
+    },
+    'skynity-life-scince': {
+      location: 'Dubai',
+      description: 'Skynity Life Sciences mit Sitz in Dubai steuert die pharmazeutischen Einzelhandels- und Ausschreibungsgeschäfte der INFIKOR-Gruppe im frankophonen Afrika.',
+    },
+    'sance-sky-scientific': {
+      location: 'GCC',
+      description: 'Sance Scientific Office stärkt unsere Präsenz und Infrastruktur in den VAE, Bahrain, Katar und Oman.',
+    },
+  },
+};
+
+export function getLocalizedSubsidiaryText(
+  slug: string,
+  locale?: string
+): LocalizedSubsidiaryText | null {
+  const validLocale: SupportedLocale =
+    locale && locale in SUBSIDIARY_CARD_TRANSLATIONS
+      ? (locale as SupportedLocale)
+      : DEFAULT_LOCALE;
+  return SUBSIDIARY_CARD_TRANSLATIONS[validLocale][slug] ?? null;
 }

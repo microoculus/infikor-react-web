@@ -6,7 +6,7 @@ import { getHeadingValue, getJsonValue } from '@/lib/cms/normalizer';
 import { Container } from '@/components/ui/Container';
 import { SubsidiaryCard } from './SubsidiaryCard';
 import type { SupportedLocale } from '@/config/constants';
-import { getTranslations } from '@/config/i18n';
+import { getTranslations, getLocalizedSubsidiaryText } from '@/config/i18n';
 
 interface SubsidiaryDirectorySectionProps {
   section: PageSection;
@@ -132,10 +132,20 @@ export function SubsidiaryDirectorySection({
     read_more_label: t.subsidiaries.readMore,
   });
 
-  const records =
+  const rawRecords =
     initialRecords && initialRecords.length > 0
       ? initialRecords
       : VERIFIED_DIRECTORY_SUBSIDIARIES;
+
+  const records = rawRecords.map((rec) => {
+    const localized = getLocalizedSubsidiaryText(rec.slug, locale);
+    if (!localized) return rec;
+    return {
+      ...rec,
+      location: localized.location,
+      description: localized.description,
+    };
+  });
 
   return (
     <section className="w-full py-12 sm:py-16 lg:py-20 bg-white">

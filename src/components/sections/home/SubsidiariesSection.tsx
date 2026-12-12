@@ -11,7 +11,7 @@ import {
 import { Container } from '@/components/ui/Container';
 import { SlickSlider } from '@/components/ui/SlickSlider';
 import type { SupportedLocale } from '@/config/constants';
-import { getTranslations } from '@/config/i18n';
+import { getTranslations, getLocalizedSubsidiaryText } from '@/config/i18n';
 
 interface SubsidiaryCardItem {
   id: number;
@@ -54,7 +54,7 @@ const ALL_SUBSIDIARIES: SubsidiaryCardItem[] = [
   {
     id: 4,
     name: 'LLC Solutions',
-    slug: 'solutions-ukraine',
+    slug: 'llc-solutions',
     location: 'Ukraine',
     description: 'Pharmaceutical support services and operational consulting in Ukraine.',
     domain: 'solutionsukraine.com',
@@ -108,7 +108,7 @@ const ALL_SUBSIDIARIES: SubsidiaryCardItem[] = [
   {
     id: 10,
     name: 'Sance Sky Scientific',
-    slug: 'sance-sky',
+    slug: 'sance-sky-scientific',
     location: 'GCC',
     description: 'Sance Scientific Office marks a key milestone in our GCC expansion strategy, strengthening our presence and infrastructure across the UAE, Bahrain, Qatar, and Oman.',
     domain: '',
@@ -124,11 +124,11 @@ interface SubsidiariesSectionProps {
 export function SubsidiariesSection({ section, locale }: SubsidiariesSectionProps) {
   const t = getTranslations(locale);
   const eyebrow = getTextValue(section, 'section_label', t.home.subsidiaries);
-  const heading = getHeadingValue(section, 'heading', 'Our Subsidiary Companies');
+  const heading = getHeadingValue(section, 'heading', t.home.subsidiariesHeading);
   const description = getTextValue(
     section,
     'description',
-    'These companies were successfully operating prior to the founding of INFIKOR in 2022 and now benefit from its strategic leadership:'
+    t.home.subsidiariesDescription
   );
 
   return (
@@ -160,11 +160,17 @@ export function SubsidiariesSection({ section, locale }: SubsidiariesSectionProp
             autoplay
             autoplaySpeed={2500}
           >
-            {ALL_SUBSIDIARIES.map((sub) => (
+            {ALL_SUBSIDIARIES.map((sub) => {
+              const localized = getLocalizedSubsidiaryText(sub.slug, locale);
+              const cardHref =
+                sub.slug === 'skynity-life-scince'
+                  ? `/${locale}/subsidiaries`
+                  : `/${locale}/${sub.slug}`;
+              return (
               <div key={sub.id} className="w-full bg-transparent border-0 select-none flex flex-col">
                 {/* Card Image */}
                 <div className="relative w-full aspect-16/10 overflow-hidden bg-slate-100">
-                  <Link href={`/${locale}/subsidiaries`} className="relative block w-full h-full">
+                  <Link href={cardHref} className="relative block w-full h-full">
                     <Image
                       src={sub.image}
                       alt={sub.name}
@@ -177,17 +183,17 @@ export function SubsidiariesSection({ section, locale }: SubsidiariesSectionProp
                 </div>
 
                 {/* Card Body matching .card-item-1 */}
-                <div className="pt-5 flex flex-col space-y-1">
-                  <Link href={`/${locale}/subsidiaries`}>
+                <div className="pt-5 flex flex-col space-y-1 text-start">
+                  <Link href={cardHref}>
                     <h5 className="secondary-font text-lg font-medium primary-text-color hover:underline leading-snug">
                       {sub.name}
                     </h5>
                   </Link>
                   <p className="text-sm text-[#6c757d] mb-0">
-                    {sub.location}
+                    {localized?.location || sub.location}
                   </p>
                   <p className="text-xs font-medium text-[#212529] leading-snug line-clamp-3 my-1">
-                    {sub.description}
+                    {localized?.description || sub.description}
                   </p>
                   {sub.domain && (
                     <a
@@ -201,7 +207,8 @@ export function SubsidiariesSection({ section, locale }: SubsidiariesSectionProp
                   )}
                 </div>
               </div>
-            ))}
+              );
+            })}
           </SlickSlider>
         </div>
       </Container>
